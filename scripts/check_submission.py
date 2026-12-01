@@ -19,6 +19,10 @@ for name,entry in read('results/input_manifest.json')['files'].items():
 sim=read('results/simulation.json')
 assert len(sim)==20 and all(r['errors']==0 for r in sim)
 assert sim==read('results/simulation_ucsd.json'), 'Local and UCSD regression differ'
+template=read('results/template_simulation.json')
+assert len(template)==9 and all(r['errors']==0 for r in template)
+assert sum(r['comparisons'] for r in template)==1152
+assert template==read('results/template_simulation_ucsd.json'), 'Template regression differs on UCSD'
 video=sorted((r for r in sim if r['case']=='video'),key=lambda r:r['mode'])
 assert [r['passes_per_kernel'] for r in video]==[8,5]
 assert [r['matrix_passes'] for r in video]==[72,45]
@@ -49,6 +53,8 @@ summary={
     'rtl_errors':0,
     'integer_output_comparisons':sum(r.get('comparisons',r.get('output_values',0)) for r in sim),
     'primitive_checks':next(r['checks'] for r in sim if r['case']=='primitives'),
+    'template_output_comparisons':sum(r['comparisons'] for r in template),
+    'template_errors':0,
     'slow_fmax_mhz':fpga['slow_fmax_mhz'],
     'estimated_total_power_mw':fpga['total_thermal_power_mw'],
     'video_cycle_reduction_percent':100*(1-video[1]['cycles']/video[0]['cycles']),

@@ -1,0 +1,9 @@
+vgg_layer27 TEMPLATE_RESULT errors=0 comparisons=128 cycles=1410 kernel_planes=9
+vgg27_image1 TEMPLATE_RESULT errors=0 comparisons=128 cycles=1410 kernel_planes=9
+vgg27_image2 TEMPLATE_RESULT errors=0 comparisons=128 cycles=1410 kernel_planes=9
+vgg27_image3 TEMPLATE_RESULT errors=0 comparisons=128 cycles=1410 kernel_planes=9
+vgg27_image4 TEMPLATE_RESULT errors=0 comparisons=128 cycles=1410 kernel_planes=9
+vgg27_image5 TEMPLATE_RESULT errors=0 comparisons=128 cycles=1410 kernel_planes=9
+vgg27_image6 TEMPLATE_RESULT errors=0 comparisons=128 cycles=1410 kernel_planes=9
+vgg27_image7 TEMPLATE_RESULT errors=0 comparisons=128 cycles=1410 kernel_planes=9
+vgg27_image8 TEMPLATE_RESULT errors=0 comparisons=128 cycles=1410 kernel_planes=9

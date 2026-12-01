@@ -107,6 +107,34 @@ below the 64-entry FIFO depth. SRAM reads take one cycle; SFU writeback follows
 the read/compute pipeline. The task definitions in `tb/controller_tasks.vh`
 show the required spacing.
 
+### Completed course-template entry
+
+`reference/core_tb_template.v` is the untouched course file. The additional
+`tb/core_template_tb.v` completes its staged flow and retains its 34-bit
+instruction layout. `tb/core_template_adapter.v` decodes those fields into the
+same `core` port commands. Psums are widened to 24 bits, the SFU has an explicit
+operation selector, and the final check reads the stored result through the
+original `sfp_out` port name. The unused IFIFO fields remain zero. These changes
+are explicit; this is not a claim that the unfinished template runs unchanged.
+
+| Required stage | Template controls and implementation |
+|---|---|
+| L1 activation and weight loading | Active-low xmem CEN/WEN and the original 11-bit address; stage 1 writes both operands. |
+| Kernel loading through L0 into PEs | xmem read with `l0_wr`, then `load` with `l0_rd`; stages 2 and 3. |
+| Activation loading into L0 | xmem read with `l0_wr`; stage 2 after kernel loading. |
+| PE execution | `execute` with `l0_rd`; stage 4, followed by pipeline drain. |
+| OFIFO to psum SRAM | `ofifo_rd` with active pmem write; stage 5 stores each kernel plane separately. |
+| SFU accumulation and SRAM writeback | pmem read with `acc`, copy/add operations, then pmem write; stages 6 and 7. |
+| SFU ReLU and SRAM writeback | Read the accumulated value, apply ReLU, then write it back; stages 6 and 7. |
+
+Run `python3 scripts/run_template_simulation.py`. Nine trained-layer inputs
+produce 1,152 exact integer comparisons. Results are in
+`results/template_simulation.json`; `results/template_controller_trace.csv`
+records the driven instruction, address and SFU operation for the first input.
+The original staged schedule stores all nine kernel planes before accumulation;
+its cycle count is separate from the streaming controller's published results.
+Neither the adapter nor this testbench changes the synthesized `corelet`.
+
 The array has 64 signed-weight multipliers. Each activation is either unsigned
 4-bit or signed 4-bit, selected for the whole drained pass. Psums and SFU
 accumulators are signed 24-bit. A 3×3, eight-input-channel convolution requires

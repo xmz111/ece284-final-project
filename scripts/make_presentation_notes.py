@@ -9,7 +9,7 @@ talk=f'''My main addition is channel tiling. The hardware still has sixty-four P
 
 The diagram on the left shows a sixteen-by-sixteen weight plane split into four tiles. For each output tile, I run all input tiles and kernel positions, accumulating their contributions in psum SRAM. ReLU runs only after the final contribution. Applying it earlier would remove negative terms before they can cancel positive terms.
 
-I tested this on three actual layers from the trained VGG model: two hundred fifty-six to eight channels, eight to eight, and eight to five hundred twelve. All integer outputs matched. The benefit is broader layer coverage using the same core. The cost is additional passes and memory traffic; tiling does not make a larger layer free.
+The table below shows three actual layers from the trained VGG model: two hundred fifty-six to eight channels, eight to eight, and eight to five hundred twelve. All integer outputs matched. The passes and cycle counts show the cost of using the same core for larger layers: more computation and SRAM traffic.
 
 The middle column shows differential video processing. The reference frame is unsigned eight-bit, so I split it into two four-bit nibbles. Both passes run on the array, and the SFU shifts and adds their outputs to produce Y-zero.
 

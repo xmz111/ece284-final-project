@@ -4,6 +4,8 @@
   "rtl_errors": 0,
   "integer_output_comparisons": 44184,
   "primitive_checks": 3867,
+  "template_output_comparisons": 1152,
+  "template_errors": 0,
   "slow_fmax_mhz": 59.15,
   "estimated_total_power_mw": 357.2,
   "video_cycle_reduction_percent": 36.48930808553531,

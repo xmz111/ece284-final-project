@@ -76,6 +76,13 @@ p('All psums and SFU accumulators are signed 24-bit. The magnitude bound for an 
   'eight-channel, 3 × 3 convolution with unsigned 8-bit input is 72 × 255 × 8 = '
   '146,880. Signed 16-bit accumulation would be insufficient; 24 bits also provide '
   'headroom for the larger tiled layers.')
+p('The testbench loads weights and activations into L1, moves weights through L0 '
+  'into the PEs, streams activations through L0, and writes OFIFO results to psum '
+  'SRAM. The SFU then accumulates and writes back the sums, followed by ReLU and '
+  'another writeback. An additional completed course-template entry retains the '
+  '34-bit instruction fields, with an explicit SFU operation selector and 24-bit '
+  'psums. Its adapter drives the same core ports; all 1,152 outputs from nine '
+  'trained-layer inputs match. The README maps each template stage to its implementation.')
 page()
 
 h('2. QAT and integer recovery')
@@ -252,13 +259,30 @@ def poster_image(name,x,y,width):
     path=docs/'figures'/name
     with PILImage.open(path) as im:h=width*im.height/im.width
     c.drawImage(str(path),x,y-h,width=width,height=h,mask='auto');return y-h-22
+def poster_table(rows,x,y):
+    style=ParagraphStyle('poster_table',fontName='Helvetica',fontSize=22,leading=27,textColor=navy)
+    grid=Table([[Paragraph(str(v),style) for v in row] for row in rows],colWidths=[130,170,150,250])
+    grid.setStyle(TableStyle([
+        ('BACKGROUND',(0,0),(-1,0),colors.HexColor('#e8eff4')),
+        ('VALIGN',(0,0),(-1,-1),'MIDDLE'),
+        ('LEFTPADDING',(0,0),(-1,-1),10),('RIGHTPADDING',(0,0),(-1,-1),10),
+        ('TOPPADDING',(0,0),(-1,-1),8),('BOTTOMPADDING',(0,0),(-1,-1),8),
+        ('LINEBELOW',(0,0),(-1,-1),.6,colors.HexColor('#cccccc'))]))
+    _,height=grid.wrap(colw,1000);grid.drawOn(c,x,y-height);return y-height-22
 y=poster_heading('Fixed hardware, larger layers',lefts[0],top)
 y=poster_text('Input and output channels are split into groups of eight. Kernel and input-tile contributions accumulate in SRAM; ReLU runs once, after the final contribution.',lefts[0],y)
 y=poster_image('tiling.png',lefts[0],y,colw)
-y=poster_text('The same core maps the squeezed 8→8 layer and larger input/output channel counts. The benefit is broader mapping coverage with 64 PEs; the cost is more passes and SRAM traffic.',lefts[0],y)
+layer_rows=[['Layer','Channels','Passes','Cycles']]
+for index,channels in [(27,'8→8'),(24,'256→8'),(30,'8→512')]:
+    result=next(r for r in sim if r['case']==f'vgg_layer{index}')
+    layer_rows.append([f'VGG {index}',channels,result['passes'],f"{result['cycles']:,}"])
+y=poster_table(layer_rows,lefts[0],y)
+y=poster_text('<b>Zero integer errors on all three trained layers.</b> '
+              'The same 64 PEs cover larger layers, at the cost of more passes and SRAM traffic.',lefts[0],y,size=22)
 y=poster_heading('Architecture',lefts[0],y-12)
 y=poster_image('architecture.png',lefts[0],y,colw)
 y=poster_text('L0 skews rows. OFIFO aligns columns. The SFU accumulates, applies ReLU, combines nibbles and adds stored Y0. Signed 24-bit psums avoid 8-bit-input overflow.',lefts[0],y,size=22)
+assert y>85, 'Poster left column overlaps the footer'
 y=poster_heading('Four frames in fewer passes',lefts[1],top)
 y=poster_text('X0 uses two unsigned nibble passes:<br/><b>Y0 = W·X0_low + 16(W·X0_high)</b><br/><br/>Each later frame uses one signed delta pass:<br/><b>Yi = Y0 + W·clip(Xi − X0, −8, 7)</b>',lefts[1],y)
 y=poster_image('video_cycles.png',lefts[1],y,colw)

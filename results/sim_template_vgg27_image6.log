@@ -1,0 +1,2 @@
+TEMPLATE_RESULT errors=0 comparisons=128 cycles=1410 kernel_planes=9
+/workspace/ece284/project/tb/core_template_tb.v:140: $finish called at 14336000 (1ps)

@@ -1,0 +1,5 @@
+Deliberately flipped one golden-output bit; a nonzero simulator exit is required.
+Template mismatch pos=0 got=00000000000000001300000000000000001800004f000000 expected=00000000000000001300000000000000001800004f000001
+TEMPLATE_RESULT errors=1 comparisons=128 cycles=1410 kernel_planes=9
+FATAL: /workspace/ece284/project/tb/core_template_tb.v:138: Template verification failed
+       Time: 14336000  Scope: core_template_tb
