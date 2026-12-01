@@ -256,8 +256,8 @@
     "sha256": "50f21395d3151aefc00cda0c40fae184497fc211fc4721dee3e951f4e35c486d"
   },
   "results/github_submission.json": {
-    "bytes": 510,
-    "sha256": "4b80d48231701d84de5c08b078906d9c16bac15a931a0c2acb99e622552539da"
+    "bytes": 500,
+    "sha256": "e4c81a582997241c2004d3b0a9c3b1fd9cf7b727dfceb91cc1b742002fd69614"
   },
   "results/host_delta.json": {
     "bytes": 422,
@@ -452,8 +452,8 @@
     "sha256": "f53b2db443c09f05a0e98225b5a84712197f672b22a2b0d00acd95542a9591ac"
   },
   "results/submission_checks.json": {
-    "bytes": 1304,
-    "sha256": "17cf368a91e7a0e55c974090c1c58617f53b800686bb20e77b6bb8b9f4d05256"
+    "bytes": 1294,
+    "sha256": "48003d8bda3dc9582cd585c54ab481a94c4e077ad25b3b04bebc8ef976918d13"
   },
   "results/template_controller_trace.csv": {
     "bytes": 30451,
