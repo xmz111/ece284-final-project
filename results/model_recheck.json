@@ -1,0 +1,132 @@
+{
+  "source_commit": "7309ddf4b95576250058bf9490dd0f25b029aa7f",
+  "checked_at_utc": "2026-12-01T14:45:39.248122+00:00",
+  "host": "ieng6-ece-01.ucsd.edu",
+  "command": "python software/export_model.py --checkpoint checkpoints/vgg16_8x8_4bit.pth --data /path/to/cifar10 --threads 4 --out build/model_recheck",
+  "python": "3.9.16",
+  "pytorch": "2.5.1+cpu",
+  "torchvision": "0.20.1+cpu",
+  "numpy": "1.26.4",
+  "source_sha256": {
+    "software/export_model.py": "319073050f06f9601e9c5524b7cf0b106de0e355e5b232df8c4471bac85c1748",
+    "software/model.py": "71a409557bee0ebf527ed838492d600ca5a4c17e5a757b0b8f772a3b2eb6181d",
+    "software/quant_layer.py": "04e7b2aa7a9c1bc1a2bc8ec6f6c9a54d66f6709171178ef69d0f478ff46faf0d",
+    "checkpoints/vgg16_8x8_4bit.pth": "a42781f29c8db92715550c89fb216e455d2eb03abf760127f1c6b5a8dd196159"
+  },
+  "test_correct": 9003,
+  "test_count": 10000,
+  "test_accuracy": 90.03,
+  "recovery_max_abs_error": 4.76837158203125e-07,
+  "evaluation_seconds": 55.31331181526184,
+  "matched_metric_fields": [
+    "activation_bits",
+    "checkpoint_sha256",
+    "classifier_and_batchnorm_precision",
+    "feature_map",
+    "first_input_quantization",
+    "in_channels",
+    "kernel",
+    "out_channels",
+    "precision_audit",
+    "prehook_reference",
+    "recovery_max_abs_error",
+    "recovery_samples",
+    "recovery_threshold",
+    "removed_bn",
+    "selected_epoch",
+    "target_layer",
+    "test_accuracy",
+    "test_correct",
+    "test_count",
+    "training_note",
+    "validation_accuracy",
+    "weight_bits"
+  ],
+  "exported_integer_arrays": {
+    "layer27.npz": {
+      "x_int": {
+        "shape": [
+          8,
+          4,
+          4
+        ],
+        "values": 128,
+        "exact_match": true
+      },
+      "w_int": {
+        "shape": [
+          8,
+          8,
+          3,
+          3
+        ],
+        "values": 576,
+        "exact_match": true
+      }
+    },
+    "mapped_layers.npz": {
+      "x_24": {
+        "shape": [
+          16,
+          256,
+          4,
+          4
+        ],
+        "values": 65536,
+        "exact_match": true
+      },
+      "w_24": {
+        "shape": [
+          8,
+          256,
+          3,
+          3
+        ],
+        "values": 18432,
+        "exact_match": true
+      },
+      "x_27": {
+        "shape": [
+          16,
+          8,
+          4,
+          4
+        ],
+        "values": 2048,
+        "exact_match": true
+      },
+      "w_27": {
+        "shape": [
+          8,
+          8,
+          3,
+          3
+        ],
+        "values": 576,
+        "exact_match": true
+      },
+      "x_30": {
+        "shape": [
+          16,
+          8,
+          4,
+          4
+        ],
+        "values": 2048,
+        "exact_match": true
+      },
+      "w_30": {
+        "shape": [
+          512,
+          8,
+          3,
+          3
+        ],
+        "values": 36864,
+        "exact_match": true
+      }
+    }
+  },
+  "recovery_tensors_exact_match": true,
+  "scope": "Full-network evaluation and integer vector export from the submitted checkpoint. No retraining or Quartus rerun."
+}

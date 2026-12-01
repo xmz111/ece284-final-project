@@ -8,8 +8,8 @@
     "sha256": "a1e17b6d5d91781b9f85566b5dfaff43c04a8fdb8560bc7b45a30c1dbba77456"
   },
   "README.md": {
-    "bytes": 13931,
-    "sha256": "3ee882183d6a6b6aa958da8f45e6243504228a676361a53fbe46ff889fccdd26"
+    "bytes": 17328,
+    "sha256": "8c0a8e09e10c07ccaaf1514637e55bbd0f0147dfc04d8bdadd63d4789ab0da3e"
   },
   "checkpoints/vgg16_8x8_4bit.pth": {
     "bytes": 71048172,
@@ -283,6 +283,14 @@
     "bytes": 17998,
     "sha256": "33302367a4f6765191fff57c02b7b7c068b06a6ba4224208afeae2058885bac9"
   },
+  "results/model_recheck.json": {
+    "bytes": 3065,
+    "sha256": "9e8ece7303ee16e473d40834cb798a1f6ac5034e63ad151561f8fbdb3bff1dcf"
+  },
+  "results/model_recheck.log": {
+    "bytes": 3964,
+    "sha256": "abff4ca1eed491ed51ab87a27bdfbf191f54d96f0b9f4a1550972e625cdff9c7"
+  },
   "results/power.log": {
     "bytes": 2631,
     "sha256": "8890a62d9245f3178011383278bc4a846522c2513869e639c98dd32b42e8623d"
@@ -532,8 +540,8 @@
     "sha256": "84b4bf83e30d001d0de0027ce2b8d2a5ebadc5e702e0844829a024bbb8c2b185"
   },
   "scripts/check_submission.py": {
-    "bytes": 4579,
-    "sha256": "cd1cb8d5ebf855f2a6137b8eefc90de3cef8200fe00c7d3c1e583719197db191"
+    "bytes": 4908,
+    "sha256": "c60a2b2acd8d4fd1485e6c98e8767fec8753810d447d38b8fb74ec5bd936bf10"
   },
   "scripts/extract_fpga.py": {
     "bytes": 2492,

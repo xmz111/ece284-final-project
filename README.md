@@ -13,6 +13,24 @@ four video inputs are in `data/video/`; `results/input_manifest.json` records th
 hashes, shapes and ranges. The report and poster read their measurements from
 these result files.
 
+## Results by project requirement
+
+| Requirement | Weight | Result and evidence |
+|---|---:|---|
+| Part 1, QAT | 10% | 90.03% on all 10,000 test images; 8→8 target convolution; maximum recovered-output error 4.77e-7. [Model evaluation](results/model/metrics.json), [training log](results/training.log). |
+| Part 1, RTL core | 5% | Connected array, L0, OFIFO, SFU and SRAMs. [Core](rtl/core.v), [corelet](rtl/corelet.v), [compilation and regression log](results/validation_local.log). |
+| Part 1, testbench | 10% | All seven stages, including separate accumulation and ReLU writeback. [Completed course template](tb/core_template_tb.v), [instruction trace](results/template_controller_trace.csv). |
+| Part 1, verification | 10% | Main regression: 44,184 output comparisons, zero errors. Course-template regression: another 1,152, zero errors. [Main results](results/simulation.json), [template results](results/template_simulation.json). |
+| Part 1, FPGA mapping | 5% | Slow-corner 59.15 MHz; estimated 357.20 mW at 50 MHz and 20% input activity. [Metrics and conditions](results/fpga.json), [original Quartus reports](results/fpga_reports). |
+| Part 1, Alpha | 20% | Channel tiling verified on three trained VGG layers; exact video fallback tested with zero through three fallback frames. [Layer results](results/simulation.json), [fallback results](results/adaptive_simulation.json), [policy and costs](results/adaptive_policy.json). |
+| Part 2, differential video | 20% | Official inputs: 72→45 matrix passes, 166,668→105,852 cycles; full-8-bit error and saturation fraction are zero for every frame. [Simulation](results/simulation.json), [per-frame accuracy](vectors/video/accuracy.json), [host cost](results/host_delta.json). |
+| Part 3, presentation and report | 20% | [Five-page report](docs/final_report.pdf), [poster](docs/poster.pdf), [official progress form](docs/progress_report.pdf), [talk notes](docs/presentation_notes.txt). Recorded presentation is still pending. |
+
+These are the rubric weights and measured results, not awarded scores. The
+optional 5% Alpha bonus is separate. Power is a vectorless corelet estimate;
+external SRAM and host work are excluded. Presentation and Canvas submission
+remain to be completed.
+
 ## Layout
 
 - `software/`: QAT model, fine-tuning, full-model evaluation, integer vector export.
@@ -61,16 +79,42 @@ float16, and the suffix trains with cross-entropy plus teacher-logit distillatio
 Final evaluation runs the complete network on the 10,000 CIFAR-10 test images,
 with quantized operands represented in float32.
 
+To evaluate the submitted checkpoint and regenerate its integer vectors:
+
+```bash
+python software/export_model.py \
+  --checkpoint checkpoints/vgg16_8x8_4bit.pth \
+  --data /path/to/cifar10 --out build/model_recheck
+```
+
+Compare `build/model_recheck/metrics.json` with `results/model/metrics.json`.
+Elapsed time will vary. To use the newly exported vectors, pass
+`--model-vectors build/model_recheck/layer27.npz` to `make_vectors.py`.
+
+A separate evaluation on the UCSD host reproduced 9,003 correct predictions,
+the 4.77e-7 recovery error, and all 126,208 exported integer values. The
+[recheck record](results/model_recheck.json) binds these results to the model
+source and checkpoint hashes; the [evaluation log](results/model_recheck.log)
+contains the full output.
+
+To repeat fine-tuning from the external HW6 initialization and evaluate that
+new run:
+
 ```bash
 python software/train_qat.py \
   --baseline /path/to/HW6/vgg16_qat_4bit.pth \
-  --data /path/to/cifar10 --epochs 16 --threads 4 --cache build/features_signed4.pt
+  --data /path/to/cifar10 --epochs 16 --threads 4 \
+  --cache build/retrain_features.pt --out build/qat_retrain
 python software/export_model.py \
-  --checkpoint checkpoints/vgg16_8x8_4bit.pth --data /path/to/cifar10
+  --checkpoint build/qat_retrain/best.pth \
+  --data /path/to/cifar10 --out build/retrained_model
 ```
 
-Fine-tuning writes `results/qat/best.pth`; the submitted selected checkpoint is
-`checkpoints/vgg16_8x8_4bit.pth`.
+Use a fresh cache path when changing the baseline, model or dataset. The cache
+contains frozen-prefix features, labels and teacher logits; an existing cache
+is reused without checking its source. Fine-tuning's final test evaluation uses
+those cached features. `export_model.py` evaluates the complete network and
+provides the reported full-model accuracy.
 
 To create the dataset directory, use `torchvision.datasets.CIFAR10` with
 `root="data/cifar10"` and `download=True` for both train and test splits.

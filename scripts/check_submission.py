@@ -13,6 +13,11 @@ assert model['in_channels']==model['out_channels']==8
 assert model['activation_bits']==model['weight_bits']==4
 assert model['recovery_max_abs_error']<1e-5
 assert sha(root/'checkpoints/vgg16_8x8_4bit.pth')==model['checkpoint_sha256']
+recheck=read('results/model_recheck.json')
+for key in ['test_correct','test_count','test_accuracy','recovery_max_abs_error']:
+    assert recheck[key]==model[key], f'Model recheck differs: {key}'
+for name,digest in recheck['source_sha256'].items():
+    assert sha(root/name)==digest, f'Model source changed since recheck: {name}'
 for name,entry in read('results/input_manifest.json')['files'].items():
     assert sha(root/'data/video'/name)==entry['sha256'],name
 
