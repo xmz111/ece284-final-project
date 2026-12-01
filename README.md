@@ -8,10 +8,10 @@ processing and input/output channel tiling. This is an independent project.
 Private submission repository: https://github.com/xmz111/ece284-final-project
 
 The final report, poster, progress report and presentation notes are in `docs/`.
-Machine-readable results and the original run logs are in `results/`. The official
+JSON results and the original run logs are in `results/`. The official
 four video inputs are in `data/video/`; `results/input_manifest.json` records their
-hashes, shapes and ranges. Numerical results in the report are generated from the
-result files, rather than entered as anticipated targets.
+hashes, shapes and ranges. The report and poster read their measurements from
+these result files.
 
 ## Layout
 
@@ -39,9 +39,8 @@ to obtain an answer. Golden convolutions use NumPy integer arithmetic. The MAC
 unit test exhausts all 4-bit operand encodings in both activation modes.
 
 `make_vectors.py` without `--model-vectors` generates development cases using a
-fixed random seed. Those cases are useful for bring-up but do not constitute the
-trained-layer verification. The submitted model vectors and logs identify the
-actual trained checkpoint.
+fixed random seed for bring-up. Use the command above for trained-layer
+verification; the model vectors and logs record the checkpoint used.
 
 ## Model and evaluation
 
@@ -49,16 +48,18 @@ The Python model retains the course VGG16 layer numbering. `features[24]` is
 256→8, `features[27]` is 8→8, and `features[30]` is 8→512. `features[28]` is an
 identity, so the target convolution is followed directly by ReLU. The hardware
 comparison uses the input hook of `features[30]`, before that layer's own
-activation quantizer. The weight and nonnegative activation quantizers come
-from HW6. Normalized RGB at the first convolution instead uses explicit signed
+activation quantizer. I kept the bottleneck late in the network: its 4 × 4
+feature map makes the full SRAM-to-SFU simulation manageable. The weight and
+nonnegative activation quantizers come from HW6. Normalized RGB at the first
+convolution instead uses explicit signed
 4-bit levels -7…7, with clipping at both ends. The classifier and BN parameters
 retain the course model's floating-point representation.
 
 The training environment used Python 3.9, PyTorch 2.5.1+cpu, torchvision
 0.20.1+cpu and NumPy 1.26.4 (`requirements-model.txt`). The prefix `features[:24]` is frozen. Its activations are cached as
 float16, and the suffix trains with cross-entropy plus teacher-logit distillation.
-The final accuracy is measured with the complete float32 network on the 10,000
-CIFAR-10 test images; it is not the accuracy of cached features alone.
+Final evaluation runs the complete network on the 10,000 CIFAR-10 test images,
+with quantized operands represented in float32.
 
 ```bash
 python software/train_qat.py \
@@ -78,8 +79,8 @@ Pass that directory as `--data`.
 The HW6 initialization and CIFAR-10 dataset are external training inputs. The
 saved project checkpoint supports evaluation and vector regeneration without
 rerunning QAT. A fixed 5,000-image split is withheld from project fine-tuning
-updates and selects the epoch. The HW6 checkpoint had already been trained on
-the full training set, so this split is not unseen by the initialization.
+updates and selects the epoch. This split overlaps the full training set used
+for the HW6 initialization.
 
 ## Controller and data flow
 
@@ -104,9 +105,9 @@ part of the FPGA top level. There is no input FIFO separate from L0.
 
 Weights are loaded in reverse output-channel order over eight cycles. Activation
 row r is delayed r cycles in L0. Results arrive in staggered columns and are
-aligned by eight output FIFOs. Spatial blocks contain at most 32 positions,
-below the 64-entry FIFO depth. SRAM reads take one cycle; SFU writeback follows
-the read/compute pipeline. The task definitions in `tb/controller_tasks.vh`
+aligned by eight output FIFOs. I use blocks of at most 32 spatial positions to
+leave headroom in the 64-entry FIFOs. SRAM reads take one cycle; SFU writeback
+follows the read/compute pipeline. The task definitions in `tb/controller_tasks.vh`
 show the required spacing.
 
 ### Completed course-template entry
@@ -116,8 +117,7 @@ show the required spacing.
 instruction layout. `tb/core_template_adapter.v` decodes those fields into the
 same `core` port commands. Psums are widened to 24 bits, the SFU has an explicit
 operation selector, and the final check reads the stored result through the
-original `sfp_out` port name. The unused IFIFO fields remain zero. These changes
-are explicit; this is not a claim that the unfinished template runs unchanged.
+original `sfp_out` port name. The unused IFIFO fields remain zero.
 
 | Required stage | Template controls and implementation |
 |---|---|
@@ -133,6 +133,8 @@ Run `python3 scripts/run_template_simulation.py`. Nine trained-layer inputs
 produce 1,152 exact integer comparisons. Results are in
 `results/template_simulation.json`; `results/template_controller_trace.csv`
 records the driven instruction, address and SFU operation for the first input.
+Flipping one bit in a golden output makes the test fail with one mismatch
+(`results/template_negative_control.log`).
 The original staged schedule stores all nine kernel planes before accumulation;
 its cycle count is separate from the streaming controller's published results.
 Neither the adapter nor this testbench changes the synthesized `corelet`.
@@ -166,8 +168,8 @@ are excluded for both methods. Host delta generation is reported separately.
 The official batch has no saturated deltas. A separate `video_stress` case
 deliberately exceeds the signed 4-bit range. Its conventional golden is full
 8-bit convolution, while its differential golden includes host clipping.
-Hardware equality to that golden must not be confused with equality to full
-8-bit convolution on a saturating batch.
+For a saturating batch, the RTL matches the clipped golden but differs from
+full 8-bit convolution; `accuracy.json` records that error for each frame.
 
 ## Alpha: channel tiling
 
@@ -175,8 +177,8 @@ The controller loops over input-channel tiles and output-channel tiles. Kernel
 and input-tile contributions accumulate in psum SRAM; ReLU runs only after the
 last contribution. The same 8 × 8 core is used for 8→8, 16→16 and 1×1 cases.
 The vector format supports channel counts divisible by eight and a spatial
-output that fits the allocated scratchpad addresses. It is not a general
-arbitrary-shape DMA engine.
+output that fits the allocated scratchpad addresses. Channel tails and a
+hardware DMA controller are outside this implementation.
 
 ## Alpha: exact fallback for large video deltas
 
@@ -186,6 +188,11 @@ later frame it checks whether every delta against X0 fits in [-8,7]. If so, one
 signed pass suffices. Otherwise that frame uses two unsigned nibble passes and
 the SFU reconstructs it directly. The same array and SFU execute both branches;
 no PE changes or extra weight loads are introduced.
+
+I kept this choice at frame level so both branches can use the existing pass
+sequence. The cost is coarse granularity: one out-of-range element sends the
+whole frame through two nibble passes. Smaller regions could save passes but
+would need a different schedule and more metadata.
 
 ```bash
 python3 software/make_vectors.py --model-vectors results/model/layer27.npz

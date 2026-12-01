@@ -1,4 +1,4 @@
-"""Course VGG16 with a real eight-channel bottleneck at features[27]."""
+"""Course VGG16 with an eight-channel bottleneck at features[27]."""
 import copy
 import torch
 from torch import nn

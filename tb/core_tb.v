@@ -1,5 +1,5 @@
 `timescale 1ns/1ps
-// Completes the memory/L0/PE/OFIFO/SFU stages of the supplied core_tb template.
+// Streaming controller for single-tile and channel-tiled convolutions.
 module core_tb;
  reg clk=0,reset=1,act_signed=0;
  reg [3:0] cmd=0;reg [11:0] addr=0;

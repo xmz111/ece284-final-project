@@ -1,8 +1,7 @@
 // Derived from the core_tb.v supplied by prof. Mingu Kang, VVIP Lab, UCSD.
 // Please do not spread the course code without permission.
-// Completed Part 1 stages; the original instruction fields are retained below.
-// Changes: 24-bit psums, explicit SFU operation, hex vector files, and readback
-// of the stored final result. The untouched template is in reference/.
+// Original instruction fields, with 24-bit psums and an explicit SFU operation.
+// The untouched template is in reference/.
 `timescale 1ns/1ps
 module core_template_tb;
  parameter bw=4, psum_bw=24, col=8, row=8;
@@ -44,8 +43,7 @@ module core_template_tb;
   cycles<=cycles+1;
   if(!reset&&overflow)$fatal(1,"Template FIFO overflow");
  end
- // Drive the original template controls on the falling edge. Each instruction
- // is sampled once on the next rising edge; SRAM/SFU latency is drained below.
+ // Drive on the falling edge; sample after the next rising edge.
  task step;
   input integer stage,address,operation;
   input [31:0] data;
@@ -91,40 +89,40 @@ module core_template_tb;
   filename={case_dir,"/psum.txt"};$readmemh(filename,answer,0,n-1);
   idle(3);@(negedge clk);reset=0;idle(3);begin_cycle=cycles;
   for(kij=0;kij<kernels;kij=kij+1)begin
-   /////// Activation and kernel data writing to L1 memory ///////
+   // Load activations and weights into L1.
    for(t=0;t<n;t=t+1)step(1,t,0,activations[kij*n+t]);
    for(t=0;t<col;t=t+1)step(1,1024+t,0,weights[kij*8+7-t]);
-   /////// Kernel data writing to L0 ///////
+   // L1 -> L0.
    for(t=0;t<col;t=t+1)step(2,1024+t,0,0);
    idle(2);
-   /////// Kernel loading to PEs ///////
+   // L0 -> PE weight registers.
    for(t=0;t<col;t=t+1)step(3,0,0,0);
    idle(18);
-   /////// Activation data writing to L0 ///////
+   // Queue this kernel plane's activations.
    for(t=0;t<n;t=t+1)step(2,t,0,0);
    idle(2);
-   /////// Execution ///////
+   // Run the array and drain the pipeline.
    for(t=0;t<n;t=t+1)step(4,0,0,0);
    idle(20);
-   /////// OFIFO READ and partial-sum SRAM write ///////
+   // Keep each kernel plane in a separate psum region.
    for(t=0;t<n;t=t+1)begin
     if(!ofifo_valid)$fatal(1,"Template OFIFO empty at kernel %0d, position %0d",kij,t);
     step(5,1024+kij*n+t,0,0);
    end
    if(ofifo_valid)$fatal(1,"Template unexpected extra output");
   end
-  /////// Accumulation across kernel positions and SRAM writeback ///////
+  // Sum the nine kernel planes, then store the result.
   for(p=0;p<n;p=p+1)begin
    step(6,1024+p,1,0);
    for(kij=1;kij<kernels;kij=kij+1)step(6,1024+kij*n+p,2,0);
    idle(1);step(7,p,0,0);
   end
-  /////// ReLU in SFU, followed by SRAM writeback ///////
+  // ReLU after the complete sum.
   if(relu_mode)for(p=0;p<n;p=p+1)begin
    step(6,p,1,0);step(6,p,4,0);idle(1);step(7,p,0,0);
   end
   end_cycle=cycles;
-  /////// Verification: read stored result through core ports ///////
+  // Read back through the core's output port.
   for(p=0;p<n;p=p+1)begin
    step(8,p,0,0);
    if(sfp_out!==answer[p])begin

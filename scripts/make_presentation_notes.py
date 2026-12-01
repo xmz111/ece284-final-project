@@ -5,33 +5,37 @@ from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 model=json.loads((root/'results/model/metrics.json').read_text())
 fpga=json.loads((root/'results/fpga.json').read_text())
-talk=f'''My project uses one sixty-four-PE array for narrow VGG layers, larger tiled layers, and video frames. I added channel tiling and an exact fallback for large video differences.
+talk=f'''I kept the array at eight by eight and added two extensions: channel tiling for larger layers, and a fallback for video frames whose differences are too large for four bits.
 
-On the left, a sixteen-by-sixteen weight plane is split into four tiles. For each output tile, I accumulate every input tile and kernel position in psum SRAM. ReLU runs only after the final contribution, because negative terms must be allowed to cancel positive terms.
+On the left, the sixteen-by-sixteen weight plane becomes four tiles. For each output tile, I add the input-tile and kernel contributions in psum SRAM. ReLU has to wait until the sum is complete. Otherwise, a negative contribution would be lost before it could cancel a positive one.
 
-I verified three actual VGG layers, including two hundred fifty-six input channels and five hundred twelve output channels. Every integer output matched. The table shows the tradeoff: larger layers use the same hardware but require more passes and memory traffic.
+I checked three trained VGG layers, including one with two hundred fifty-six input channels and another with five hundred twelve output channels. Every integer output matched. The table shows the cost of keeping the array small: more passes and more SRAM traffic.
 
-The middle column shows the required video method. The reference frame uses two unsigned nibble passes on the array. The SFU combines them into Y-zero. Each later frame uses one signed delta pass, then adds the stored reference output. Each kernel weight plane stays loaded throughout.
+For video, in the middle column, the reference frame takes two unsigned nibble passes. The SFU combines them into Y-zero. Each later frame takes one signed delta pass and adds the stored Y-zero. The weights stay in the PEs across these passes.
 
-For the official inputs, every delta fits in four bits. Five passes replace eight, and simulated cycles drop by 36.49 percent. All reconstructed outputs are exact. Both methods reuse weights, and the cycle counts include memory movement and reconstruction.
+All supplied deltas fit in four bits. That gives five passes instead of eight, exact outputs, and 36.49 percent fewer simulated cycles. The conventional baseline also reuses weights. Both cycle counts include memory movement and reconstruction.
 
-The stress test exposes a limitation: clipping larger deltas gives maximum errors of 291 and 1014 on two frames. My second extension checks the range before dispatch. A frame that fits uses one delta pass; a frame that does not fit uses two unsigned nibble passes.
+The stress inputs show where this breaks down. Clipping gives maximum errors of 291 and 1014 on two frames. For the second extension, I check the range on the host. A frame that fits takes one delta pass. Otherwise, I run its two unsigned nibble passes.
 
-On that stress batch, seven passes recover exact outputs while still reducing cycles by 12.16 percent against conventional processing. I tested zero through three fallback frames. The official batch keeps its five-pass result. If all three later frames fall back, the cycle count equals conventional processing. Host checks add work, which I measured separately.
+I chose whole-frame fallback to keep the schedule simple. Even one outlier makes the whole frame fall back. On the stress batch, seven passes remove both errors and still save 12.16 percent of cycles. I tested zero through three fallback frames. With three, the cycle count equals conventional processing. The host checks take extra time, reported separately.
 
-The complete four-bit VGG model achieves {model['test_accuracy']:.2f} percent on ten thousand CIFAR-10 test images. The target layer is eight-by-eight with its following batch normalization removed. Recovered outputs match the next layer's input hook to less than one millionth.
+The four-bit VGG model reaches {model['test_accuracy']:.2f} percent on all ten thousand CIFAR-10 test images in PyTorch. The target convolution has eight input and output channels, with its following batch normalization removed. Its recovered output matches the next layer's input to less than one millionth.
 
-Quartus reports {fpga['slow_fmax_mhz']:.2f} megahertz at the slow corner and {fpga['total_thermal_power_mw']:.2f} milliwatts estimated power at fifty megahertz with twenty-percent input activity. These are corelet results; external SRAM and host work are excluded.
-
-The two extensions broaden layer coverage and preserve exact video outputs, with their extra passes and host costs shown explicitly.
+Finally, Quartus reports {fpga['slow_fmax_mhz']:.2f} megahertz at the slow corner. Estimated power is {fpga['total_thermal_power_mw']:.2f} milliwatts at fifty megahertz and twenty-percent input activity. These figures cover the corelet; external SRAM and host work are outside that estimate.
 '''
 qa='''Possible questions
 
 Why fall back for an entire frame?
-It keeps the controller simple and reuses the existing two-pass path. One out-of-range element can trigger one extra pass for that frame. Finer-grained decisions could preserve more speedup but need more scheduling and metadata.
+I can reuse the existing two-pass path with one decision per frame. The downside is that one out-of-range element costs the whole frame an extra pass. Decisions per region could save work, but would need a different schedule and more metadata.
 
 Does fallback require additional FPGA hardware?
-The existing signed/unsigned PE mode and SFU already provide the required operations. Selection happens on the host and sequencing is emulated by the testbench. Those costs are outside the mapped corelet; this is not a claim that the complete system has zero overhead.
+The mapped corelet is unchanged: its signed/unsigned PE mode and SFU already support both paths. The host selects the path and the testbench sequences it. Those extra costs are outside the mapped corelet.
+
+Why wait until the last tile to apply ReLU?
+Suppose two tile contributions are +6 and -8. The correct result is ReLU(6 - 8) = 0. Applying ReLU to each tile first gives 6 + 0 = 6, which is wrong.
+
+Did you check that the testbench catches a wrong answer?
+Yes. Flipping one bit in a template test's golden output produced one mismatch and a failing simulator exit. That run is saved in results/template_negative_control.log.
 
 Why is the cycle reduction smaller than 37.5%?
 Pass count drops by 37.5%, but initialization, memory traffic, weight loading and SFU reconstruction remain. The measured total reduction is 36.49%.
@@ -46,13 +50,13 @@ Did you execute the complete VGG network on the FPGA?
 No. Full-network accuracy is evaluated in PyTorch. The hardware verification maps three actual convolution layers, and Quartus maps the corelet.
 
 How was the final epoch selected?
-By the highest accuracy on a fixed 5,000-image split withheld from project fine-tuning. The HW6 initialization had previously seen that training split. Final reported accuracy uses a full-network pass over the separate test set.
+Epoch 12 had the highest accuracy on the fixed 5,000-image split held out from project fine-tuning. The HW6 initialization had already seen that split. The reported test accuracy comes from a full-network pass over the separate test set.
 
 What is included in the power estimate?
 The mapped corelet, including PEs, L0, output FIFOs and SFU. It excludes external scratchpad memories and host work. It is vectorless Quartus estimation with low activity-data confidence, not board measurement.
 
 Where are deltas generated, and what do they cost?
-On the host: 6,144 subtractions and clips for three delta frames. Packed deltas occupy 3,072 bytes. The separately reported host benchmark excludes file I/O, nibble packing and transfers.
+The required clipped-delta method uses 6,144 host subtractions and clips; its packed deltas occupy 3,072 bytes. The fallback policy uses 6,144 subtractions and 12,288 range comparisons, and sends 5,120 to 8,192 bytes of packed activations including X0. Both host benchmarks exclude file I/O, packing and transfers.
 
 What shapes can the tiling controller handle?
 Input and output channel counts divisible by eight, with outputs fitting the allocated SRAM regions. Arbitrary tails and a hardware DMA controller are not implemented.

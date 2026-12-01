@@ -54,8 +54,7 @@ def emit(name,xs,w):
 def main():
     xs=[np.loadtxt(root/'data/video'/f'X{i}.txt',dtype=np.int64).reshape(8,16,16) for i in range(4)]
     w=np.load(root/'results/model/layer27.npz')['w_int']
-    # Keep the existing saturation experiment; require it instead of silently
-    # substituting another batch when the standard vector generator was skipped.
+    # Reuse the stress batch written by make_vectors.py.
     stress=[np.loadtxt(root/'build/video_stress'/f'X{i}.txt',dtype=np.int64).reshape(8,16,16) for i in range(4)]
     mixed=[x.copy() for x in xs];mixed[2]=255-xs[0]
     all_fallback=[xs[0].copy()]+[255-xs[0] for _ in range(3)]

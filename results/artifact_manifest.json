@@ -8,8 +8,8 @@
     "sha256": "a1e17b6d5d91781b9f85566b5dfaff43c04a8fdb8560bc7b45a30c1dbba77456"
   },
   "README.md": {
-    "bytes": 13566,
-    "sha256": "2ef6784cb5f7f1f48dbda0bbdef8943fd97959c07d74faa3fb4f209bac1727e9"
+    "bytes": 13894,
+    "sha256": "04b6dd90e62a2d798b3bb8355b3f903e6f6af00d4277eca2652d9a96ca51892e"
   },
   "checkpoints/vgg16_8x8_4bit.pth": {
     "bytes": 71048172,
@@ -132,16 +132,16 @@
     "sha256": "c4671d6bb771d49f493049eb3d3f8f21c2bf94cfee7e957fa86a771a5c6b318b"
   },
   "docs/final_report.pdf": {
-    "bytes": 262924,
-    "sha256": "94a8f6bcabd8e123a006a32fcd06477b774538877f9e5f947412e4e7fe09cb58"
+    "bytes": 262885,
+    "sha256": "c39ffd0aa2de79381ac7d3e81c26891b918a496e1040b2fcf93af18278ecf7e1"
   },
   "docs/poster.pdf": {
-    "bytes": 198120,
-    "sha256": "7c06cc5b881e040af9cf0247605b176b7d2ff0e234a5baeeb1ca0e33067c0427"
+    "bytes": 198169,
+    "sha256": "a75fe7b541279f7343edb96e831fa5e6831c95508935465a2d3060bad2c11fe3"
   },
   "docs/presentation_notes.txt": {
-    "bytes": 5165,
-    "sha256": "865aad449509ef393dd2898c85f9e7b6275ad29be471db60f0e90c9e2f56d5a3"
+    "bytes": 5542,
+    "sha256": "62cad3470ceafcf5dc3caf465084e7702c5f46fadac4599002b4ed87860d1d6d"
   },
   "docs/presentation_submission_email.txt": {
     "bytes": 335,
@@ -156,8 +156,8 @@
     "sha256": "1321d1f330c60f6bbd3946337e9106d30151073ad1c140570cfba5ba5bc91bf4"
   },
   "docs/recording_guide.txt": {
-    "bytes": 2168,
-    "sha256": "d3bcacfdfb7cd65544c69614b47cd52fb7cc2b235c2ee0c4f8e2ec9c4c7ecbc5"
+    "bytes": 2294,
+    "sha256": "67245b3221eebe3b29ec208f9f7394239f5f55cd9aa39f042d4c058542d00276"
   },
   "quartus/corelet.qpf": {
     "bytes": 54,
@@ -544,12 +544,12 @@
     "sha256": "c2db7a28551c66eb48f1c4179d15d6d7c74edd09d10c1db5b59561db389400f4"
   },
   "scripts/make_presentation_notes.py": {
-    "bytes": 5692,
-    "sha256": "dd28f17d5a66ee2d32fc4b1abb35a40a697898f7088ed67e19759240b45342ab"
+    "bytes": 6069,
+    "sha256": "aa861715399b922bc7f92448f4197993977ea0091171881031c47971ca0f5f2b"
   },
   "scripts/make_report.py": {
-    "bytes": 26347,
-    "sha256": "cb868aee7fb4253ecb4c460902b531dd32f86d107bc46ffaa351d464544bc455"
+    "bytes": 26343,
+    "sha256": "f8a09d5f8cf8e6be447183f7519d6e19c3b6df17ec6232b3db0cc047b58fcbf8"
   },
   "scripts/package_submission.py": {
     "bytes": 1777,
@@ -576,16 +576,16 @@
     "sha256": "319073050f06f9601e9c5524b7cf0b106de0e355e5b232df8c4471bac85c1748"
   },
   "software/make_adaptive_vectors.py": {
-    "bytes": 3923,
-    "sha256": "adc135fe8fa02d2a71740e38627d1677d1ee8aa204e637bc0ac5adf3d490af12"
+    "bytes": 3821,
+    "sha256": "3aa9e4a4228965ba75a6f1ee7276ceca46948510094a71f69cddaab31a2ed64d"
   },
   "software/make_vectors.py": {
     "bytes": 5510,
     "sha256": "8375c952d396a9d6ec80a7952367f733ab0dc3ff7c36c6f213149d7a115923b6"
   },
   "software/model.py": {
-    "bytes": 2905,
-    "sha256": "6af878219e24e508fa97c9d31f9aa67c1ed8a61f80e2b34972d837ae38b46de2"
+    "bytes": 2901,
+    "sha256": "71a409557bee0ebf527ed838492d600ca5a4c17e5a757b0b8f772a3b2eb6181d"
   },
   "software/quant_layer.py": {
     "bytes": 4632,
@@ -596,24 +596,24 @@
     "sha256": "260cd5681475b98254f573b52dca43e1ae4dfc98885ec4ba5367557beb89da3e"
   },
   "tb/adaptive_video_tb.v": {
-    "bytes": 3187,
-    "sha256": "ff09e363eb85f39fd64e13940bda0c20b69616b489219a5d529b1860ccc1bf16"
+    "bytes": 3085,
+    "sha256": "19b4df829bf2fa734b0ac49b0bfafeff81ba196c4db4e1598d5d7f522131b244"
   },
   "tb/controller_tasks.vh": {
-    "bytes": 1914,
-    "sha256": "4c8d2ad33eee63a37963728ceca7b7eb32a13409ebb82846132255e93bba9373"
+    "bytes": 1906,
+    "sha256": "ccae3a991cfe8de255378de2591eb8019f9c5eb7225a1c2e25484f43788fb87c"
   },
   "tb/core_tb.v": {
-    "bytes": 2433,
-    "sha256": "56f7c40e8e6340ce5bf35ea202097dee7f720d32a603f9d5e09b8cfff2e714ed"
+    "bytes": 2424,
+    "sha256": "ab55e2f2396a661e68a184f36514d965843122dac0c165055e52fe86711a5ff3"
   },
   "tb/core_template_adapter.v": {
-    "bytes": 1458,
-    "sha256": "36be328d3b2cc71807f26768bef50f8f343abc34d2b58f5cf1a6d00198bbe93f"
+    "bytes": 1276,
+    "sha256": "bb40cce66e913af30813dc28d80971f1de44d24468e156ad5b76febbec26a3ff"
   },
   "tb/core_template_tb.v": {
-    "bytes": 5729,
-    "sha256": "0a63b391e08766cdec741f8295751fa179f39baaad2de13ae47e7fabc7f66901"
+    "bytes": 5413,
+    "sha256": "e4ac76b8e1e19d344c07c2f4070bfb51a6538e93a4aafd147b1e80b27a355059"
   },
   "tb/primitives_tb.v": {
     "bytes": 1793,

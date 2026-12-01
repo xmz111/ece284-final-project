@@ -1,6 +1,5 @@
 `timescale 1ns/1ps
-// Additional alpha controller. The required five-pass clipped-delta controller
-// remains in video_tb.v; this entry falls back to full 8-bit frames when needed.
+// Use a signed delta pass or two unsigned nibble passes, as selected by the host.
 module adaptive_video_tb;
  reg clk=0,reset=1,act_signed=0;
  reg [3:0] cmd=0;reg [11:0] addr=0;
@@ -39,7 +38,7 @@ module adaptive_video_tb;
   end
   if(next_base!=pass_count)$fatal(1,"Unexpected unused passes");
   filename={case_dir,"/adaptive.hex"};$readmemh(filename,activations,0,pass_count*kernels*n-1);
-  // Full 8-bit golden, not the clipped-delta golden used by video_tb mode 1.
+  // Compare every branch with full 8-bit convolution.
   filename={case_dir,"/expected_conventional.hex"};$readmemh(filename,expected,0,4*n-1);
   reset_core();begin_cycle=cycles;
   for(p=0;p<pass_count*n;p=p+1)step(9,p,0,0);

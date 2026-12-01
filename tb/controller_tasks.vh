@@ -1,4 +1,4 @@
-// Tasks drive only core ports. No hierarchical reads or writes are used.
+// Core port timing, including the synchronous SRAM read latency.
 task step;
  input integer command,address,operation;
  input [191:0] data;

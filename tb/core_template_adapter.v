@@ -1,8 +1,6 @@
 `timescale 1ns/1ps
-// Decode the supplied course template's 34-bit instruction into core commands.
-// SRAM addresses and load/execute/L0/OFIFO fields retain their original meaning.
-// sfu_op explicitly selects copy/add/ReLU; unused IFIFO bits must remain zero.
-// This adapter is a simulation entry point, outside the mapped corelet.
+// Course 34-bit instruction -> core command bus (testbench only).
+// sfu_op selects copy/add/ReLU. Keep the unused IFIFO bits zero.
 module core_template_adapter #(parameter bw=4, col=8, row=8, psum_bw=24)(
  input clk, reset, input [33:0] inst,
  input [bw*row-1:0] D_xmem, input [2:0] sfu_op,
