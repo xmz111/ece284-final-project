@@ -1,0 +1,2 @@
+ADAPTIVE errors=0 output_values=8192 cycles=166668 passes_per_kernel=8 matrix_passes=72 weight_loads=9 fallback_frames=3 xmem_writes=18504
+/workspace/ece284/project/tb/adaptive_video_tb.v:66: $finish called at 1677006000 (1ps)

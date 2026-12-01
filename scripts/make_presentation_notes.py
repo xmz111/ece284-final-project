@@ -5,33 +5,39 @@ from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 model=json.loads((root/'results/model/metrics.json').read_text())
 fpga=json.loads((root/'results/fpga.json').read_text())
-talk=f'''My main addition is channel tiling. The hardware still has sixty-four PEs, but the controller can map layers with more than eight input or output channels.
+talk=f'''My project uses one sixty-four-PE array for narrow VGG layers, larger tiled layers, and video frames. I added channel tiling and an exact fallback for large video differences.
 
-The diagram on the left shows a sixteen-by-sixteen weight plane split into four tiles. For each output tile, I run all input tiles and kernel positions, accumulating their contributions in psum SRAM. ReLU runs only after the final contribution. Applying it earlier would remove negative terms before they can cancel positive terms.
+On the left, a sixteen-by-sixteen weight plane is split into four tiles. For each output tile, I accumulate every input tile and kernel position in psum SRAM. ReLU runs only after the final contribution, because negative terms must be allowed to cancel positive terms.
 
-The table below shows three actual layers from the trained VGG model: two hundred fifty-six to eight channels, eight to eight, and eight to five hundred twelve. All integer outputs matched. The passes and cycle counts show the cost of using the same core for larger layers: more computation and SRAM traffic.
+I verified three actual VGG layers, including two hundred fifty-six input channels and five hundred twelve output channels. Every integer output matched. The table shows the tradeoff: larger layers use the same hardware but require more passes and memory traffic.
 
-The middle column shows differential video processing. The reference frame is unsigned eight-bit, so I split it into two four-bit nibbles. Both passes run on the array, and the SFU shifts and adds their outputs to produce Y-zero.
+The middle column shows the required video method. The reference frame uses two unsigned nibble passes on the array. The SFU combines them into Y-zero. Each later frame uses one signed delta pass, then adds the stored reference output. Each kernel weight plane stays loaded throughout.
 
-Each later frame uses one signed delta pass. I subtract the reference frame on the host, clip to the signed four-bit range, and send the delta to the array. The SFU adds that result to the stored reference output. Each kernel weight plane stays in the PEs throughout the passes.
+For the official inputs, every delta fits in four bits. Five passes replace eight, and simulated cycles drop by 36.49 percent. All reconstructed outputs are exact. Both methods reuse weights, and the cycle counts include memory movement and reconstruction.
 
-The conventional method uses eight passes per kernel plane; the differential method uses five. Measured controller cycles fall from 166,668 to 105,852, a 36.49 percent reduction. Both methods reuse weights, and both counts include memory movement and reconstruction. Host delta generation is accounted for separately.
+The stress test exposes a limitation: clipping larger deltas gives maximum errors of 291 and 1014 on two frames. My second extension checks the range before dispatch. A frame that fits uses one delta pass; a frame that does not fit uses two unsigned nibble passes.
 
-In the official batch, every delta fits in four bits. All reconstructed frames have zero maximum error and zero MSE. I also tested larger deltas: hardware still matches the clipped golden result, but clipping introduces error against full eight-bit convolution.
+On that stress batch, seven passes recover exact outputs while still reducing cycles by 12.16 percent against conventional processing. I tested zero through three fallback frames. The official batch keeps its five-pass result. If all three later frames fall back, the cycle count equals conventional processing. Host checks add work, which I measured separately.
 
-The full modified VGG16 achieves {model['test_accuracy']:.2f} percent on all ten thousand CIFAR-10 test images. Its target convolution has eight input and output channels, and the following batch normalization is removed. Recovered outputs match the next layer's input hook within {model['recovery_max_abs_error']:.3g}.
+The complete four-bit VGG model achieves {model['test_accuracy']:.2f} percent on ten thousand CIFAR-10 test images. The target layer is eight-by-eight with its following batch normalization removed. Recovered outputs match the next layer's input hook to less than one millionth.
 
-Quartus reports {fpga['slow_fmax_mhz']:.2f} megahertz at the slow corner and {fpga['total_thermal_power_mw']:.2f} milliwatts estimated power at a fifty-megahertz constraint with twenty-percent input activity. These are corelet results; external SRAM and the host are excluded.
+Quartus reports {fpga['slow_fmax_mhz']:.2f} megahertz at the slow corner and {fpga['total_thermal_power_mw']:.2f} milliwatts estimated power at fifty megahertz with twenty-percent input activity. These are corelet results; external SRAM and host work are excluded.
 
-The result is a verified core that handles both narrow and tiled layers, with fewer simulated cycles for the supplied video batch.
+The two extensions broaden layer coverage and preserve exact video outputs, with their extra passes and host costs shown explicitly.
 '''
 qa='''Possible questions
+
+Why fall back for an entire frame?
+It keeps the controller simple and reuses the existing two-pass path. One out-of-range element can trigger one extra pass for that frame. Finer-grained decisions could preserve more speedup but need more scheduling and metadata.
+
+Does fallback require additional FPGA hardware?
+The existing signed/unsigned PE mode and SFU already provide the required operations. Selection happens on the host and sequencing is emulated by the testbench. Those costs are outside the mapped corelet; this is not a claim that the complete system has zero overhead.
 
 Why is the cycle reduction smaller than 37.5%?
 Pass count drops by 37.5%, but initialization, memory traffic, weight loading and SFU reconstruction remain. The measured total reduction is 36.49%.
 
 What happens when a delta exceeds four bits?
-The host clips it to [-8,7]. RTL must match the clipped integer golden exactly. Accuracy against full eight-bit convolution can then fall; the report includes a separate saturation stress test.
+The required Part 2 controller clips it to [-8,7] and matches the clipped golden. The additional adaptive controller instead processes that whole frame in two unsigned nibble passes and matches full 8-bit convolution exactly.
 
 Why use 24-bit psums?
 For eight input channels and a 3x3 kernel, 72*255*8 = 146,880 already exceeds signed 16-bit range. Twenty-four bits also cover the larger channel-tiled test layers.

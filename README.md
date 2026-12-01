@@ -5,6 +5,8 @@ processing and input/output channel tiling. This is an independent project.
 
 ## Submission files
 
+Private submission repository: https://github.com/xmz111/ece284-final-project
+
 The final report, poster, progress report and presentation notes are in `docs/`.
 Machine-readable results and the original run logs are in `results/`. The official
 four video inputs are in `data/video/`; `results/input_manifest.json` records their
@@ -175,6 +177,42 @@ last contribution. The same 8 × 8 core is used for 8→8, 16→16 and 1×1 case
 The vector format supports channel counts divisible by eight and a spatial
 output that fits the allocated scratchpad addresses. It is not a general
 arbitrary-shape DMA engine.
+
+## Alpha: exact fallback for large video deltas
+
+The required Part 2 clipped-delta implementation remains in `tb/video_tb.v`.
+The additional `tb/adaptive_video_tb.v` uses a host-generated schedule. For each
+later frame it checks whether every delta against X0 fits in [-8,7]. If so, one
+signed pass suffices. Otherwise that frame uses two unsigned nibble passes and
+the SFU reconstructs it directly. The same array and SFU execute both branches;
+no PE changes or extra weight loads are introduced.
+
+```bash
+python3 software/make_vectors.py --model-vectors results/model/layer27.npz
+python3 software/make_adaptive_vectors.py
+python3 scripts/run_adaptive_simulations.py
+```
+
+The adaptive generator retains the saturation batch from `build/video_stress/`
+and stores every adaptive input in `data/adaptive/`. Four batches exercise zero,
+one, two and three fallback frames; the corresponding pass counts are 5, 6, 7
+and 8 per kernel plane. Each batch also runs the conventional and required
+clipped-delta controllers. The adaptive controller is compared directly with
+full 8-bit convolution, rather than a clipped golden. On the official batch,
+its cycle count equals the required five-pass controller. When every later
+frame falls back, its cycle count equals the conventional controller.
+
+`results/adaptive_policy.json` records per-frame choices, full-8-bit error,
+activation payload size and a separate host benchmark. Host work includes
+6,144 subtractions and 12,288 range comparisons. The benchmark includes
+nibble/delta generation on cached arrays and excludes file I/O, packing and
+transfers. The testbench reads a 13-word schedule descriptor; no physical
+descriptor transfer or host/accelerator overlap is modeled. These host costs
+remain separate from the simulated accelerator cycles.
+
+The extra policy trades some pass reduction for exact outputs when deltas are
+large. It does not change the required Part 2's signed one-pass delta experiment
+or the mapped `corelet`; the existing FPGA reports still describe that hardware.
 
 ## FPGA reproduction
 

@@ -11,10 +11,10 @@ Use docs/presentation_notes.txt for the talk. Do not read the "Possible question
 section into the recording; those are preparation notes.
 
 Rehearsal outline (adjust to the timing of your own voice):
-0:00–1:05  Left column: channel tiling, accumulation before ReLU, real mapped layers.
-1:05–2:30  Middle column: reference nibbles, signed deltas, weight reuse and measured cycles.
-2:30–3:00  Right column: 90.03% full-network accuracy and recovery verification.
-3:00–3:25  Right column: slow-corner frequency, estimated power and their scope.
+0:00–0:55  Left column: channel tiling, accumulation before ReLU, real mapped layers.
+0:55–1:40  Middle column: reference nibbles, signed deltas, weight reuse and measured cycles.
+1:40–2:45  Right lower column: clipping errors, exact fallback and its pass/cycle cost.
+2:45–3:25  Right upper column: accuracy, recovery, slow-corner frequency and estimated power.
 3:25–3:30  One closing sentence about verified mapping and reduced video cycles.
 
 Rehearse aloud with a timer. The word count alone does not establish duration.

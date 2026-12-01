@@ -1,0 +1,61 @@
+{
+  "name": "adaptive_official",
+  "passes_per_kernel": 5,
+  "fallback_frames": 0,
+  "frames": [
+    {
+      "frame": 0,
+      "pass_base": 0,
+      "is_delta": false
+    },
+    {
+      "frame": 1,
+      "pass_base": 2,
+      "is_delta": true
+    },
+    {
+      "frame": 2,
+      "pass_base": 3,
+      "is_delta": true
+    },
+    {
+      "frame": 3,
+      "pass_base": 4,
+      "is_delta": true
+    }
+  ],
+  "pass_signed": [
+    0,
+    0,
+    1,
+    1,
+    1
+  ],
+  "accuracy_vs_full8": [
+    {
+      "frame": 0,
+      "max_absolute_error": 0,
+      "mse": 0.0
+    },
+    {
+      "frame": 1,
+      "max_absolute_error": 0,
+      "mse": 0.0
+    },
+    {
+      "frame": 2,
+      "max_absolute_error": 0,
+      "mse": 0.0
+    },
+    {
+      "frame": 3,
+      "max_absolute_error": 0,
+      "mse": 0.0
+    }
+  ],
+  "host_subtractions": 6144,
+  "host_range_comparisons": 12288,
+  "packed_activation_bytes": 5120,
+  "host_schedule_median_us": 35.616155,
+  "host_benchmark_scope": "9 batches of 200 calls on cached uint8 arrays; includes subtraction, range check and nibble/delta generation; excludes I/O, packing and transfers"
+}

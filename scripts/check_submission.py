@@ -23,6 +23,17 @@ template=read('results/template_simulation.json')
 assert len(template)==9 and all(r['errors']==0 for r in template)
 assert sum(r['comparisons'] for r in template)==1152
 assert template==read('results/template_simulation_ucsd.json'), 'Template regression differs on UCSD'
+adaptive=read('results/adaptive_simulation.json')
+assert len(adaptive)==12 and all(r['errors']==0 for r in adaptive)
+assert adaptive==read('results/adaptive_simulation_ucsd.json'), 'Adaptive regression differs on UCSD'
+policy=read('results/adaptive_policy.json')
+assert [p['fallback_frames'] for p in policy]==[0,1,2,3]
+for case in policy:
+    rows={r['method']:r for r in adaptive if r['case']==case['name']}
+    assert rows['adaptive']['passes_per_kernel']==5+case['fallback_frames']
+    assert rows['adaptive']['cycles']<=rows['conventional']['cycles']
+    assert all(r['weight_loads']==9 and r['output_values']==8192 for r in rows.values())
+    assert all(r['max_absolute_error']==0 and r['mse']==0 for r in case['accuracy_vs_full8'])
 video=sorted((r for r in sim if r['case']=='video'),key=lambda r:r['mode'])
 assert [r['passes_per_kernel'] for r in video]==[8,5]
 assert [r['matrix_passes'] for r in video]==[72,45]
@@ -34,6 +45,8 @@ for case in read('vectors/cases.json'):
         assert (root/'vectors'/case['name']/name).is_file()
 
 fpga=read('results/fpga.json')
+for name,entry in read('results/fpga_source_manifest.json').items():
+    assert sha(root/name)==entry['sha256'], f'FPGA source changed: {name}'
 assert fpga['device']=='EP4CGX150DF31I7AD' and fpga['top']=='corelet'
 assert fpga['input_activity_percent']==20
 assert all(r['slack_ns']>=0 for r in fpga['timing'])
@@ -55,12 +68,15 @@ summary={
     'primitive_checks':next(r['checks'] for r in sim if r['case']=='primitives'),
     'template_output_comparisons':sum(r['comparisons'] for r in template),
     'template_errors':0,
+    'adaptive_output_comparisons':sum(r['output_values'] for r in adaptive),
+    'adaptive_errors':0,
     'slow_fmax_mhz':fpga['slow_fmax_mhz'],
     'estimated_total_power_mw':fpga['total_thermal_power_mw'],
     'video_cycle_reduction_percent':100*(1-video[1]['cycles']/video[0]['cycles']),
     'report_pages':5,
     'simulators':['Icarus Verilog 12.0 (local)','Icarus Verilog 10.2 (UCSD)'],
-    'external_pending':['GitHub publication and course-staff access','Record and email the 3.5-minute video link and poster PDF by December 3, 12:20 PM (UCSD class time)','Canvas submission']
+    'github':read('results/github_submission.json'),
+    'external_pending':['Course staff must accept GitHub invitations','Record and email the 3.5-minute video link and poster PDF by December 3, 12:20 PM (UCSD class time)','Canvas submission']
 }
 (root/'results/submission_checks.json').write_text(json.dumps(summary,indent=2)+'\n')
 print(json.dumps(summary,indent=2))

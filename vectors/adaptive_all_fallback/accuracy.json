@@ -1,0 +1,26 @@
+[
+  {
+    "frame": 0,
+    "max_absolute_error": 0,
+    "mse": 0.0,
+    "saturated_fraction": 0.0
+  },
+  {
+    "frame": 1,
+    "max_absolute_error": 7812,
+    "mse": 4302736.6865234375,
+    "saturated_fraction": 0.95703125
+  },
+  {
+    "frame": 2,
+    "max_absolute_error": 7812,
+    "mse": 4302736.6865234375,
+    "saturated_fraction": 0.95703125
+  },
+  {
+    "frame": 3,
+    "max_absolute_error": 7812,
+    "mse": 4302736.6865234375,
+    "saturated_fraction": 0.95703125
+  }
+]

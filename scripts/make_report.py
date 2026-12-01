@@ -154,38 +154,61 @@ p(f"Host work consists of {host['subtractions']:,} subtractions and clipping "
   'is not included in the accelerator cycle counts.')
 page()
 
-h('4. Alpha: channel tiling and verification beyond the target layer')
+h('4. Alpha: channel tiling and exact fallback for large deltas')
 p('The fixed 8 × 8 array can process more than eight input or output channels '
   'without adding PEs. The controller splits the weight tensor into 8 × 8 '
   'channel tiles. It accumulates all kernel-position and input-tile contributions '
   'in psum SRAM, then applies ReLU once. Applying ReLU before the last input '
   'tile would discard negative contributions and change the result. Channel counts must be multiples of eight and fit the SRAM address map.')
-fig('tiling.png',280,'Figure 4. A 16 × 16 weight plane takes four channel tiles. The hardware remains the same; storage addresses and controller loops change.')
 rows=[['Case','Output values checked','Matrix passes','Cycles','Errors']]
 for r in sim:
-    if 'comparisons' in r and not r['case'].startswith('vgg27_image'):
+    if r['case'] in ['tiled_16x16','pointwise','vgg_layer27','vgg_layer24','vgg_layer30']:
         rows.append([r['case'],f"{r['comparisons']:,}",r['passes'],f"{r['cycles']:,}",r['errors']])
-extra=[r for r in sim if r['case'].startswith('vgg27_image')]
-if extra:rows.append(['8 extra VGG27 images',sum(r['comparisons'] for r in extra),sum(r['passes'] for r in extra),sum(r['cycles'] for r in extra),0])
 table(rows,[158,105,78,100,67])
 p('The extra mapped VGG layers exercise input-channel accumulation and '
   'output-channel tiling separately. Synthetic 16→16 and 1 × 1 cases exercise '
-  'both directions and a different kernel shape. These checks use independent '
-  'integer convolution goldens. They verify the convolution mapping; they do '
-  'not claim that every BN or the complete network runs on the FPGA.')
+  'both directions and a different kernel shape. Eight additional target-layer '
+  'images also pass. Goldens use independent integer convolution. These are '
+  'convolution-layer checks; the complete VGG network runs in PyTorch.')
 primitive=next(r for r in sim if r['case']=='primitives')
 p(f"Primitive verification covers all {primitive['mac_cases']:,} MAC cases "
   '(all 4-bit input/weight encodings, both activation modes, five accumulated '
   'values) and FIFO ordering, wraparound, full/empty conditions and concurrent '
   f"read/write, for {primitive['checks']:,} total primitive checks. All passed.")
+h('An exact fallback when a frame does not fit in four bits')
+adaptive=read('results/adaptive_simulation.json')
+policy=read('results/adaptive_policy.json')
+ad_rows={r['case']:r for r in adaptive if r['method']=='adaptive'}
+p('The required differential method clips large deltas. My additional host '
+  'policy checks each frame before dispatch: if every delta fits in [−8,7], '
+  'use one signed pass; otherwise process that frame with two unsigned nibble '
+  'passes. The existing SFU either adds Y0 or combines the two nibbles. No PE '
+  'or corelet change is needed, and each kernel weight plane remains loaded '
+  'through all frame passes. For f fallback frames, the pass count is 5 + f.')
+adaptive_labels=['Official','One large-change frame','Saturation stress','All later frames large']
+table([['Input batch','Fallbacks','Passes / plane','Cycles','Max |error|'],
+ *[[label,case['fallback_frames'],case['passes_per_kernel'],f"{ad_rows[case['name']]['cycles']:,}",
+    max(e['max_absolute_error'] for e in case['accuracy_vs_full8'])] for label,case in zip(adaptive_labels,policy)]], [158,62,100,100,88])
 stress=read('vectors/video_stress/accuracy.json')
-p('A separate video stress batch deliberately includes deltas outside the '
-  '4-bit range. RTL still matches the clipped-delta golden exactly, while '
-  'error against full 8-bit convolution increases. This distinguishes '
-  'arithmetic correctness from approximation error; the official batch alone '
-  'would not expose that distinction.')
-table([['Stress frame','Delta saturation','Max |error|','MSE'],
- *[[f"X{r['frame']}",f"{100*r['saturated_fraction']:.2f}%",r['max_absolute_error'],f"{r['mse']:.2f}"] for r in stress[1:]]], [105,135,125,143])
+stress_cycles=ad_rows['adaptive_stress']['cycles']
+stress_reduction=100*(1-stress_cycles/base['cycles'])
+p(f"In the stress batch, clipped reconstruction has maximum errors {stress[2]['max_absolute_error']} "
+  f"and {stress[3]['max_absolute_error']} for X2 and X3 (MSE {stress[2]['mse']:.2f} and "
+  f"{stress[3]['mse']:.2f}; saturation {100*stress[2]['saturated_fraction']:.2f}% and "
+  f"{100*stress[3]['saturated_fraction']:.2f}%). Adaptive reconstruction is exact, with "
+  f"{stress_reduction:.2f}% fewer cycles than full 8-bit processing. All three methods "
+  f"are simulated on each batch; {sum(r['output_values'] for r in adaptive):,} output comparisons "
+  'pass against their respective goldens. With three '
+  'fallbacks, cycles equal the conventional method. The official batch retains '
+  'the five-pass result. This guarantees exact arithmetic for the tested inputs, '
+  'with less speedup as more frames require fallback.')
+p('The host performs 6,144 subtractions and 12,288 range comparisons per batch. '
+  f"Cached-array schedule generation takes {min(c['host_schedule_median_us'] for c in policy):.2f}–"
+  f"{max(c['host_schedule_median_us'] for c in policy):.2f} µs across these cases, including "
+  'nibble/delta generation but excluding I/O, packing and transfers. Packed '
+  'activations occupy 5,120–8,192 bytes. The emulated controller reads a 13-word '
+  'schedule descriptor; its physical transfer is not modeled. Host time is '
+  'reported separately from accelerator cycles.')
 page()
 
 h('5. FPGA mapping, limits and reproduction')
@@ -297,7 +320,19 @@ for label,value in [('Full-network test accuracy',f"{m['test_accuracy']:.2f}%"),
 y=poster_text('Quartus 19.1 · EP4CGX150DF31I7AD<br/>50 MHz operating constraint · 20% input activity<br/>Post-fit estimates for corelet; SRAM and host excluded.',lefts[2],y,size=21)
 y=poster_heading('Verification',lefts[2],y-8)
 y=poster_text(f'• Zero integer mismatches in trained-layer, tiled-layer and video tests.<br/>• {primitive["mac_cases"]:,} exhaustive MAC cases plus FIFO boundary tests.<br/>• Float32 recovery error: {m["recovery_max_abs_error"]:.3g} across 16 images.<br/>• Full 10,000-image CIFAR-10 test evaluation.',lefts[2],y,size=22)
-y=poster_text('The result demonstrates correct mapping and reduced video processing work. It does not claim board-measured energy savings or full-network FPGA execution.',lefts[2],y,size=21)
+y=poster_heading('Alpha: avoid delta clipping',lefts[2],y-8)
+y=poster_text('The host checks each frame. If any delta exceeds [−8,7], that frame '
+              'uses two unsigned nibble passes on the same core.',lefts[2],y,size=22)
+adaptive_poster=[['Batch','Passes','Cycles','Max error']]
+for name,label in [('adaptive_official','Official'),('adaptive_stress','Stress')]:
+    r=ad_rows[name]
+    adaptive_poster.append([label,r['passes_per_kernel'],f"{r['cycles']:,}",0])
+y=poster_table(adaptive_poster,lefts[2],y)
+y=poster_text(f'Stress batch: clipping gives max errors 291 and 1014; fallback '
+              f'restores exact outputs with <b>{stress_reduction:.2f}% fewer cycles</b> '
+              'than conventional processing. If all three frames fall back, the '
+              'cycle count equals conventional processing. Host checks cost extra time.',lefts[2],y,size=21)
+assert y>85, 'Poster right column overlaps the footer'
 c.setFillColor(navy);c.rect(0,0,W,65,fill=1,stroke=0);c.setFillColor(colors.white);c.setFont('Helvetica',20)
 c.drawString(65,24,'Code, vectors, training logs and Quartus reports accompany the submission.');c.save()
 print('Created',docs/('draft_report.pdf' if draft else 'final_report.pdf'),docs/('draft_poster.pdf' if draft else 'poster.pdf'))

@@ -1,0 +1,23 @@
+{
+  "repository": "xmz111/ece284-final-project",
+  "url": "https://github.com/xmz111/ece284-final-project",
+  "private": true,
+  "branch": "main",
+  "invitations": [
+    {
+      "login": "devansh-gupta19",
+      "permissions": "write",
+      "status": "pending_acceptance"
+    },
+    {
+      "login": "supermingu",
+      "permissions": "write",
+      "status": "pending_acceptance"
+    },
+    {
+      "login": "Echo-Jiahui-Cheng",
+      "permissions": "write",
+      "status": "pending_acceptance"
+    }
+  ]
+}
