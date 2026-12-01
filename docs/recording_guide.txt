@@ -1,0 +1,37 @@
+ECE284 recorded presentation — Zanyi Wang
+
+Jiahui approved a 3.5-minute recording in place of the in-person presentation.
+Reply to Jiahui's existing email with the video link and poster PDF by
+December 3, 12:20 PM, interpreted as UCSD/San Diego class time.
+In 2026 this is December 3, 21:20 in Berlin.
+
+Use docs/poster.pdf on screen and your own spoken explanation.
+The email does not specify a webcam requirement or require a separate slide deck.
+Use docs/presentation_notes.txt for the talk. Do not read the "Possible questions"
+section into the recording; those are preparation notes.
+
+Rehearsal outline (adjust to the timing of your own voice):
+0:00–1:05  Left column: channel tiling, accumulation before ReLU, real mapped layers.
+1:05–2:30  Middle column: reference nibbles, signed deltas, weight reuse and measured cycles.
+2:30–3:00  Right column: 90.03% full-network accuracy and recovery verification.
+3:00–3:25  Right column: slow-corner frequency, estimated power and their scope.
+3:25–3:30  One closing sentence about verified mapping and reduced video cycles.
+
+Rehearse aloud with a timer. The word count alone does not establish duration.
+Aim to finish within 3:30. Keep the relevant poster column readable by zooming
+or cropping the view as you move through the explanation.
+
+For spoken delivery, 4.77e-7 can be described as "less than one millionth."
+Keep the exact value visible on the poster. Say "estimated power" and distinguish
+the PyTorch full-network accuracy from the convolution-layer RTL checks.
+
+Before sending:
+- Play the exported video from beginning to end; check sound, readability and duration.
+- Upload the video to a location the course staff can open.
+- Test the actual link using a signed-out/private browser window if using link access.
+- Attach poster.pdf to the email, in addition to the video link.
+- Reply in the existing email thread before the deadline; retain the sent email.
+
+The December 3 recording/poster deadline is separate from the stated December 12
+final-project deadline. This email does not set a Progress Report deadline or
+replace the GitHub/Canvas final-submission requirements.

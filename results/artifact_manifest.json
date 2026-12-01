@@ -76,16 +76,24 @@
     "sha256": "59cfcdeef3041a97cbd330d658d6563c727df3f4871da19a71d250e1fa6501b6"
   },
   "docs/presentation_notes.txt": {
-    "bytes": 4536,
-    "sha256": "1da9a7883d60aff820647308f9f585497b3bc46804360a9d653aeea182cf286c"
+    "bytes": 4605,
+    "sha256": "4d5e0127840b795d8ad001fabf57c10fb6b54277dd01eb0d74fbc6d2d9f80499"
+  },
+  "docs/presentation_submission_email.txt": {
+    "bytes": 335,
+    "sha256": "53f6cb4dc7b4109046d749c62eded27739aaabc46dd3dc927d334d698728efd9"
   },
   "docs/progress_report.pdf": {
-    "bytes": 75433,
-    "sha256": "27e5f1aba9d446cb0c04a3cea9a51f9307673f245ed8ad9f57e72940c5397a90"
+    "bytes": 75676,
+    "sha256": "dc4672bbb627fb856b444ce36e8276e6eed199dc527cc92682dda8aff4e83c72"
   },
   "docs/progress_report_link.txt": {
     "bytes": 85,
     "sha256": "1321d1f330c60f6bbd3946337e9106d30151073ad1c140570cfba5ba5bc91bf4"
+  },
+  "docs/recording_guide.txt": {
+    "bytes": 2148,
+    "sha256": "8b627ae124ded8c7e1cd621c9685f432b9cb723c6f36558c5478f5023974a972"
   },
   "quartus/corelet.qpf": {
     "bytes": 54,
@@ -288,8 +296,8 @@
     "sha256": "f53b2db443c09f05a0e98225b5a84712197f672b22a2b0d00acd95542a9591ac"
   },
   "results/submission_checks.json": {
-    "bytes": 550,
-    "sha256": "e99884b8fbad077bc16db3df1bed9d4ef6da853eaceb5bdc91c94863d1d16d09"
+    "bytes": 609,
+    "sha256": "f2a2ace58e7d050a778af8544a3e64d6813e09f8443c47b734c1357817b8b500"
   },
   "results/training.log": {
     "bytes": 3638,
@@ -348,8 +356,8 @@
     "sha256": "84b4bf83e30d001d0de0027ce2b8d2a5ebadc5e702e0844829a024bbb8c2b185"
   },
   "scripts/check_submission.py": {
-    "bytes": 3035,
-    "sha256": "eec596acb6dacbe4b63228b6ca71b605705ba5901b2dcfe0c12769f288ee2f51"
+    "bytes": 3094,
+    "sha256": "d72d18133a6a5772d6f66f92dbe01f1df235fbf97efca937ca1d6b715ae97053"
   },
   "scripts/extract_fpga.py": {
     "bytes": 2492,
@@ -360,8 +368,8 @@
     "sha256": "c2db7a28551c66eb48f1c4179d15d6d7c74edd09d10c1db5b59561db389400f4"
   },
   "scripts/make_presentation_notes.py": {
-    "bytes": 5092,
-    "sha256": "960ffb0e4d452e8904b58a44d3a5556757d3f5bc70c827a99ac94d2ccd9bad34"
+    "bytes": 5161,
+    "sha256": "038f6967f1137f1dac0f28c5dfad45074230a4ab819b4845c2e91146c1fb4f45"
   },
   "scripts/make_report.py": {
     "bytes": 22285,

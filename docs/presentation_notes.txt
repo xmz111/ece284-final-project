@@ -1,6 +1,6 @@
 ECE284 presentation notes — Zanyi Wang
 Talk: 402 words. Target 3.5 minutes; rehearse with the actual poster.
-Presentation arrangement remains subject to the course staff.
+Recorded presentation approved by Jiahui. Submit a 3.5-minute video link and poster PDF by December 3, 12:20 PM (UCSD class time).
 
 My main addition is channel tiling. The hardware still has sixty-four PEs, but the controller can map layers with more than eight input or output channels.
 

@@ -54,6 +54,6 @@ Input and output channel counts divisible by eight, with outputs fitting the all
 words=len(talk.split())
 notes=('ECE284 presentation notes — Zanyi Wang\n'
        f'Talk: {words} words. Target 3.5 minutes; rehearse with the actual poster.\n'
-       'Presentation arrangement remains subject to the course staff.\n\n'+talk+'\n'+qa)
+       'Recorded presentation approved by Jiahui. Submit a 3.5-minute video link and poster PDF by December 3, 12:20 PM (UCSD class time).\n\n'+talk+'\n'+qa)
 (root/'docs/presentation_notes.txt').write_text(notes)
 print('Talk words:',words)

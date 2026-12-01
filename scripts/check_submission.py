@@ -54,7 +54,7 @@ summary={
     'video_cycle_reduction_percent':100*(1-video[1]['cycles']/video[0]['cycles']),
     'report_pages':5,
     'simulators':['Icarus Verilog 12.0 (local)','Icarus Verilog 10.2 (UCSD)'],
-    'external_pending':['GitHub publication and course-staff access','Course-approved presentation arrangement','Canvas submission']
+    'external_pending':['GitHub publication and course-staff access','Record and email the 3.5-minute video link and poster PDF by December 3, 12:20 PM (UCSD class time)','Canvas submission']
 }
 (root/'results/submission_checks.json').write_text(json.dumps(summary,indent=2)+'\n')
 print(json.dumps(summary,indent=2))
