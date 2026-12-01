@@ -1,0 +1,11 @@
+{
+  "name": "tiled_16x16",
+  "N": 64,
+  "IC": 16,
+  "OC": 16,
+  "K": 9,
+  "RELU": 1,
+  "outputs": 1024,
+  "output_min": 0,
+  "output_max": 831
+}

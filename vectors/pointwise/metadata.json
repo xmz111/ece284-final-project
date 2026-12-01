@@ -1,0 +1,11 @@
+{
+  "name": "pointwise",
+  "N": 25,
+  "IC": 8,
+  "OC": 16,
+  "K": 1,
+  "RELU": 0,
+  "outputs": 400,
+  "output_min": -274,
+  "output_max": 172
+}

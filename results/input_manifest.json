@@ -1,0 +1,61 @@
+{
+  "archive_sha256": "4986c19c58c06efe8c81d58b2d2d2d7c01c8a50858223d22f647617522524ad9",
+  "files": {
+    "README.txt": {
+      "sha256": "f8ef7c3837795552403a717a7afa3bfd55cbebc28f4ff42195d9c09802d953d0"
+    },
+    "X0.txt": {
+      "sha256": "ae52db0a3ba5f29a0245d3d1c4cf1ea2d7fdc071bdbb62e40ab02af154c02991",
+      "count": 2048,
+      "shape": [
+        8,
+        16,
+        16
+      ],
+      "minimum": 32,
+      "maximum": 224
+    },
+    "X1.txt": {
+      "sha256": "4db202588e671f11b9ac2f443a92a51a0b0b5ff2d988f515b6078339aa5a413f",
+      "count": 2048,
+      "shape": [
+        8,
+        16,
+        16
+      ],
+      "minimum": 26,
+      "maximum": 231,
+      "delta_min": -7,
+      "delta_max": 7,
+      "saturated": 0
+    },
+    "X2.txt": {
+      "sha256": "12c4511d83ffa0b3092f1693c18ee2b2d0f3940d9972893c0fc735b778e6e476",
+      "count": 2048,
+      "shape": [
+        8,
+        16,
+        16
+      ],
+      "minimum": 28,
+      "maximum": 228,
+      "delta_min": -7,
+      "delta_max": 7,
+      "saturated": 0
+    },
+    "X3.txt": {
+      "sha256": "a0c52092d3c2e3cb67fa363ddd34e167c48dd46bb06eaa4b72538351d50c66b8",
+      "count": 2048,
+      "shape": [
+        8,
+        16,
+        16
+      ],
+      "minimum": 28,
+      "maximum": 229,
+      "delta_min": -7,
+      "delta_max": 7,
+      "saturated": 0
+    }
+  }
+}

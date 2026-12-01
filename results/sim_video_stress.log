@@ -1,0 +1,3 @@
+VIDEO mode=0 errors=0 output_values=8192 cycles=166668 passes_per_kernel=8 matrix_passes=72 weight_loads=9 xmem_writes=18504
+VIDEO mode=1 errors=0 output_values=8192 cycles=105852 passes_per_kernel=5 matrix_passes=45 weight_loads=9 xmem_writes=11592
+/workspace/ece284/project/tb/video_tb.v:61: $finish called at 2745846000 (1ps)

@@ -1,0 +1,17 @@
+{
+  "test_accuracy": 90.03,
+  "test_count": 10000,
+  "test_correct": 9003,
+  "val_accuracy": 97.44,
+  "selected_epoch": 12,
+  "baseline_test_accuracy": 92.56,
+  "target_layer": "features[27]",
+  "in_channels": 8,
+  "out_channels": 8,
+  "target_bn_removed": true,
+  "activation_bits": 4,
+  "weight_bits": 4,
+  "frozen_prefix": "features[:24]",
+  "selection": "maximum validation accuracy; test evaluated after selection",
+  "first_input_quantization": "signed 4-bit, -7..7; later activations unsigned 4-bit, 0..15"
+}

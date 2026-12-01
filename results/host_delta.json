@@ -1,0 +1,12 @@
+{
+  "host": "ubuntu-8gb-hel1-1",
+  "python": "3.14.4",
+  "numpy": "2.5.0",
+  "subtractions": 6144,
+  "clipped_elements": 6144,
+  "packed_delta_bytes": 3072,
+  "reference_input_bytes": 2048,
+  "stored_Y0_bytes": 6144,
+  "host_compute_median_us": 24.245108000000002,
+  "measurement": "15 batches of 1000 repetitions on cached arrays; excludes I/O, packing and transfers; NumPy int16 subtraction, clipping, int8 conversion"
+}

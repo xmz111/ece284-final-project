@@ -1,0 +1,11 @@
+{
+  "name": "vgg_layer24",
+  "N": 16,
+  "IC": 256,
+  "OC": 8,
+  "K": 9,
+  "RELU": 0,
+  "outputs": 128,
+  "output_min": -1395,
+  "output_max": 1047
+}

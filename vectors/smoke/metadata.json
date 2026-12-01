@@ -1,0 +1,11 @@
+{
+  "name": "smoke",
+  "N": 16,
+  "IC": 8,
+  "OC": 8,
+  "K": 9,
+  "RELU": 1,
+  "outputs": 128,
+  "output_min": 0,
+  "output_max": 688
+}

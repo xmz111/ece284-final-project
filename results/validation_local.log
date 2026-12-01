@@ -1,0 +1,56 @@
+primitives PRIMITIVES errors=0 checks=3867 mac_cases=2560
+/workspace/ece284/project/tb/primitives_tb.v:45: $finish called at 15646000 (1ps)
+
+smoke RESULT errors=0 comparisons=128 cycles=1826 passes=9 weight_loads=9 xmem_writes=216
+/workspace/ece284/project/tb/core_tb.v:54: $finish called at 18506000 (1ps)
+
+signed_raw RESULT errors=0 comparisons=392 cycles=4369 passes=9 weight_loads=9 xmem_writes=513
+/workspace/ece284/project/tb/core_tb.v:54: $finish called at 44266000 (1ps)
+
+tiled_16x16 RESULT errors=0 comparisons=1024 cycles=22240 passes=36 weight_loads=36 xmem_writes=2592
+/workspace/ece284/project/tb/core_tb.v:54: $finish called at 223766000 (1ps)
+
+pointwise RESULT errors=0 comparisons=400 cycles=582 passes=2 weight_loads=2 xmem_writes=66
+/workspace/ece284/project/tb/core_tb.v:54: $finish called at 6406000 (1ps)
+
+vgg_layer27 RESULT errors=0 comparisons=128 cycles=1826 passes=9 weight_loads=9 xmem_writes=216
+/workspace/ece284/project/tb/core_tb.v:54: $finish called at 18506000 (1ps)
+
+vgg_layer24 RESULT errors=0 comparisons=128 cycles=55888 passes=288 weight_loads=288 xmem_writes=6912
+/workspace/ece284/project/tb/core_tb.v:54: $finish called at 559126000 (1ps)
+
+vgg_layer30 RESULT errors=0 comparisons=8192 cycles=112768 passes=576 weight_loads=576 xmem_writes=13824
+/workspace/ece284/project/tb/core_tb.v:54: $finish called at 1138006000 (1ps)
+
+vgg27_image1 RESULT errors=0 comparisons=128 cycles=1826 passes=9 weight_loads=9 xmem_writes=216
+/workspace/ece284/project/tb/core_tb.v:54: $finish called at 18506000 (1ps)
+
+vgg27_image2 RESULT errors=0 comparisons=128 cycles=1826 passes=9 weight_loads=9 xmem_writes=216
+/workspace/ece284/project/tb/core_tb.v:54: $finish called at 18506000 (1ps)
+
+vgg27_image3 RESULT errors=0 comparisons=128 cycles=1826 passes=9 weight_loads=9 xmem_writes=216
+/workspace/ece284/project/tb/core_tb.v:54: $finish called at 18506000 (1ps)
+
+vgg27_image4 RESULT errors=0 comparisons=128 cycles=1826 passes=9 weight_loads=9 xmem_writes=216
+/workspace/ece284/project/tb/core_tb.v:54: $finish called at 18506000 (1ps)
+
+vgg27_image5 RESULT errors=0 comparisons=128 cycles=1826 passes=9 weight_loads=9 xmem_writes=216
+/workspace/ece284/project/tb/core_tb.v:54: $finish called at 18506000 (1ps)
+
+vgg27_image6 RESULT errors=0 comparisons=128 cycles=1826 passes=9 weight_loads=9 xmem_writes=216
+/workspace/ece284/project/tb/core_tb.v:54: $finish called at 18506000 (1ps)
+
+vgg27_image7 RESULT errors=0 comparisons=128 cycles=1826 passes=9 weight_loads=9 xmem_writes=216
+/workspace/ece284/project/tb/core_tb.v:54: $finish called at 18506000 (1ps)
+
+vgg27_image8 RESULT errors=0 comparisons=128 cycles=1826 passes=9 weight_loads=9 xmem_writes=216
+/workspace/ece284/project/tb/core_tb.v:54: $finish called at 18506000 (1ps)
+
+video VIDEO mode=0 errors=0 output_values=8192 cycles=166668 passes_per_kernel=8 matrix_passes=72 weight_loads=9 xmem_writes=18504
+VIDEO mode=1 errors=0 output_values=8192 cycles=105852 passes_per_kernel=5 matrix_passes=45 weight_loads=9 xmem_writes=11592
+/workspace/ece284/project/tb/video_tb.v:61: $finish called at 2745846000 (1ps)
+
+video_stress VIDEO mode=0 errors=0 output_values=8192 cycles=166668 passes_per_kernel=8 matrix_passes=72 weight_loads=9 xmem_writes=18504
+VIDEO mode=1 errors=0 output_values=8192 cycles=105852 passes_per_kernel=5 matrix_passes=45 weight_loads=9 xmem_writes=11592
+/workspace/ece284/project/tb/video_tb.v:61: $finish called at 2745846000 (1ps)
+

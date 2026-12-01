@@ -1,0 +1,2 @@
+PRIMITIVES errors=0 checks=3867 mac_cases=2560
+/workspace/ece284/project/tb/primitives_tb.v:45: $finish called at 15646000 (1ps)

@@ -1,0 +1,11 @@
+{
+  "name": "vgg_layer30",
+  "N": 16,
+  "IC": 8,
+  "OC": 512,
+  "K": 9,
+  "RELU": 0,
+  "outputs": 8192,
+  "output_min": -639,
+  "output_max": 528
+}

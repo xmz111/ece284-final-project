@@ -1,0 +1,54 @@
+{
+  "rtl/fifo.v": {
+    "bytes": 668,
+    "sha256": "6a8727f84a8e173d168dac6e5f723ec53d6339b98695a82c7e17733152d7f907"
+  },
+  "rtl/mac.v": {
+    "bytes": 307,
+    "sha256": "bf6d15305aeed0bb251599b2f104b74f912e55149e9aaab344e06be0c2c623ff"
+  },
+  "rtl/l0.v": {
+    "bytes": 889,
+    "sha256": "ac8fb9b219b386c04994c0ad8cbbeecd4291d327aa6ba8d82c0c8151c6916cc6"
+  },
+  "rtl/sfu.v": {
+    "bytes": 755,
+    "sha256": "e944d42d24dd2be6390e973c707c0a151bb3d2862f78af2a58f1020c1b30a27f"
+  },
+  "rtl/corelet.v": {
+    "bytes": 1412,
+    "sha256": "ff236a055ebb259e94f962acdb947209efc098895fdd790ec12b19c944f6c199"
+  },
+  "rtl/core.v": {
+    "bytes": 1532,
+    "sha256": "6c3814882bc8d76f1fa0473ec4e2bb5460cd4fe97c519eb7ca1363c31965ff91"
+  },
+  "rtl/mac_array.v": {
+    "bytes": 906,
+    "sha256": "2fc14b2031199b652d633b266eb37174fb1c623e0ac99e966241cc87448d51ba"
+  },
+  "rtl/mac_tile.v": {
+    "bytes": 673,
+    "sha256": "5853e846e0f40b40509c04e8145937c3520bebcc6e7437fd90300def6b1d4093"
+  },
+  "rtl/ofifo.v": {
+    "bytes": 499,
+    "sha256": "e5af63fe7ec430e0f963bbdc74a46335414a6e62fed2b5186214fe26afb0e927"
+  },
+  "rtl/sram.v": {
+    "bytes": 442,
+    "sha256": "84b4bf83e30d001d0de0027ce2b8d2a5ebadc5e702e0844829a024bbb8c2b185"
+  },
+  "quartus/corelet.sdc": {
+    "bytes": 369,
+    "sha256": "4ac98267c111a408b040fb0b6decb94f4a252e649894d378bb2426d4b6a1479d"
+  },
+  "quartus/corelet.qpf": {
+    "bytes": 54,
+    "sha256": "7768b343949f53bd8bf8fc995580f973dd200af6b30c0770c6344c696df8c9d1"
+  },
+  "quartus/corelet.qsf": {
+    "bytes": 1119,
+    "sha256": "2da9b71ea4699d56c1de4b2ea3eb71460a5554084c102fa06423bff020e703a4"
+  }
+}

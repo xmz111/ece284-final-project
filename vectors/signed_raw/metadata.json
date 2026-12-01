@@ -1,0 +1,11 @@
+{
+  "name": "signed_raw",
+  "N": 49,
+  "IC": 8,
+  "OC": 8,
+  "K": 9,
+  "RELU": 0,
+  "outputs": 392,
+  "output_min": -905,
+  "output_max": 523
+}

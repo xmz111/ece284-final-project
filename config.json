@@ -1,0 +1,39 @@
+{
+  "model": {
+    "baseline_checkpoint": "../hw6/result/vgg16_qat_4bit.pth",
+    "baseline_source": "../hw6/models",
+    "dataset_root": "../hw3/data",
+    "activation_bits": 4,
+    "weight_bits": 4,
+    "target_conv_index": 27,
+    "target_in_channels": 8,
+    "target_out_channels": 8,
+    "remove_target_batchnorm": true,
+    "seed": 284,
+    "submission_checkpoint": "checkpoints/vgg16_8x8_4bit.pth"
+  },
+  "hardware": {
+    "rows": 8,
+    "columns": 8,
+    "fpga_top": "corelet",
+    "device": "EP4CGX150DF31I7AD",
+    "quartus_version": "19.1",
+    "input_activity_percent": 20,
+    "operating_clock_mhz": 50,
+    "psum_bits": 24
+  },
+  "video": {
+    "source_file_id": "19641528",
+    "source_archive": "differential_input_batch.zip",
+    "required_source_revision": "2026-11-23 11:00 (course announcement)",
+    "frame_dtype": "uint8",
+    "frames": [
+      "X0.txt",
+      "X1.txt",
+      "X2.txt",
+      "X3.txt"
+    ],
+    "delta_generation": "host",
+    "delta_bits": 4
+  }
+}

@@ -1,0 +1,613 @@
+Power Analyzer report for corelet
+Mon Nov 30 18:13:52 2026
+Quartus Prime Version 19.1.0 Build 670 09/22/2019 SJ Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Parallel Compilation
+  3. Power Analyzer Summary
+  4. Power Analyzer Settings
+  5. Operating Conditions Used
+  6. Thermal Power Dissipation by Block
+  7. Thermal Power Dissipation by Block Type
+  8. Thermal Power Dissipation by Hierarchy
+  9. Core Dynamic Thermal Power Dissipation by Clock Domain
+ 10. Current Drawn from Voltage Supplies Summary
+ 11. VCCIO Supply Current Drawn by I/O Bank
+ 12. VCCIO Supply Current Drawn by Voltage
+ 13. Confidence Metric Details
+ 14. Signal Activities
+ 15. Power Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2019  Intel Corporation. All rights reserved.
+Your use of Intel Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Intel Program License 
+Subscription Agreement, the Intel Quartus Prime License Agreement,
+the Intel FPGA IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Intel and sold by Intel or its authorized distributors.  Please
+refer to the applicable agreement for further details, at
+https://fpgasoftware.intel.com/eula.
+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 8           ;
+; Maximum allowed            ; 2           ;
+;                            ;             ;
+; Average used               ; 1.02        ;
+; Maximum used               ; 2           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;   2.1%      ;
++----------------------------+-------------+
+
+
++-------------------------------------------------------------------------------------------+
+; Power Analyzer Summary                                                                    ;
++----------------------------------------+--------------------------------------------------+
+; Power Analyzer Status                  ; Successful - Mon Nov 30 18:13:52 2026            ;
+; Quartus Prime Version                  ; 19.1.0 Build 670 09/22/2019 SJ Lite Edition      ;
+; Revision Name                          ; corelet                                          ;
+; Top-level Entity Name                  ; corelet                                          ;
+; Family                                 ; Cyclone IV GX                                    ;
+; Device                                 ; EP4CGX150DF31I7AD                                ;
+; Power Models                           ; Final                                            ;
+; Total Thermal Power Dissipation        ; 357.20 mW                                        ;
+; Core Dynamic Thermal Power Dissipation ; 67.27 mW                                         ;
+; Core Static Thermal Power Dissipation  ; 119.39 mW                                        ;
+; I/O Thermal Power Dissipation          ; 170.55 mW                                        ;
+; Power Estimation Confidence            ; Low: user provided insufficient toggle rate data ;
++----------------------------------------+--------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------+
+; Power Analyzer Settings                                                                    ;
++------------------------------------------------------------------+---------+---------------+
+; Option                                                           ; Setting ; Default Value ;
++------------------------------------------------------------------+---------+---------------+
+; Maximum processors allowed for parallel compilation              ; 2       ;               ;
+; Use smart compilation                                            ; Off     ; Off           ;
+; Enable parallel Assembler and Timing Analyzer during compilation ; On      ; On            ;
+; Enable compact report table                                      ; Off     ; Off           ;
+; Default Power Toggle Rate                                        ; 20.0%   ; 12.5%         ;
+; Default Power Input I/O Toggle Rate                              ; 20.0%   ; 12.5%         ;
+; Use vectorless estimation                                        ; On      ; On            ;
+; Use Input Files                                                  ; Off     ; Off           ;
+; Filter Glitches in VCD File Reader                               ; On      ; On            ;
+; Power Analyzer Report Signal Activity                            ; Off     ; Off           ;
+; Power Analyzer Report Power Dissipation                          ; Off     ; Off           ;
+; Device Power Characteristics                                     ; TYPICAL ; TYPICAL       ;
+; Automatically Compute Junction Temperature                       ; On      ; On            ;
+; Specified Junction Temperature                                   ; 25      ; 25            ;
+; Ambient Temperature                                              ; 25      ; 25            ;
+; Use Custom Cooling Solution                                      ; Off     ; Off           ;
+; Board Temperature                                                ; 25      ; 25            ;
++------------------------------------------------------------------+---------+---------------+
+
+
++-------------------------------------------------------------------------+
+; Operating Conditions Used                                               ;
++---------------------------------------------+---------------------------+
+; Setting                                     ; Value                     ;
++---------------------------------------------+---------------------------+
+; Device power characteristics                ; Typical                   ;
+;                                             ;                           ;
+; Voltages                                    ;                           ;
+;     VCCINT                                  ; 1.20 V                    ;
+;     VCCA                                    ; 2.50 V                    ;
+;     VCCD_PLL                                ; 1.20 V                    ;
+;     VCC_CLKIN                               ; 2.50 V                    ;
+;     VCCA_GXB                                ; 0.00 V                    ;
+;     VCCH_GXB                                ; 2.50 V                    ;
+;     VCCL_GXB                                ; 0.00 V                    ;
+;     2.5 V I/O Standard                      ; 2.5 V                     ;
+;                                             ;                           ;
+; Auto computed junction temperature          ; 26.9 degrees Celsius      ;
+;     Ambient temperature                     ; 25.0 degrees Celsius      ;
+;     Junction-to-Case thermal resistance     ; 3.10 degrees Celsius/Watt ;
+;     Case-to-Heat Sink thermal resistance    ; 0.10 degrees Celsius/Watt ;
+;     Heat Sink-to-Ambient thermal resistance ; 2.10 degrees Celsius/Watt ;
+;                                             ;                           ;
+; Board model used                            ; None                      ;
++---------------------------------------------+---------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------+
+; Thermal Power Dissipation by Block                                                                                                           ;
++------------+------------+---------------------+-----------------------------+--------------------------------+-------------------------------+
+; Block Name ; Block Type ; Total Thermal Power ; Block Thermal Dynamic Power ; Block Thermal Static Power (1) ; Routing Thermal Dynamic Power ;
++------------+------------+---------------------+-----------------------------+--------------------------------+-------------------------------+
+(1) The "Thermal Power Dissipation by Block" Table has been hidden. To show this table, please select the "Write power dissipation by block to report file" option under "PowerPlay Power Analyzer Settings".
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Thermal Power Dissipation by Block Type                                                                                                                                                                            ;
++---------------------+-----------------------------------+-----------------------------+--------------------------------+-------------------------------+-----------------------------------------------------------+
+; Block Type          ; Total Thermal Power by Block Type ; Block Thermal Dynamic Power ; Block Thermal Static Power (1) ; Routing Thermal Dynamic Power ; Block Average Toggle Rate (millions of transitions / sec) ;
++---------------------+-----------------------------------+-----------------------------+--------------------------------+-------------------------------+-----------------------------------------------------------+
+; M9K                 ; 10.11 mW                          ; 9.86 mW                     ; --                             ; 0.25 mW                       ;    3.662                                                  ;
+; Combinational cell  ; 14.41 mW                          ; 6.94 mW                     ; --                             ; 7.47 mW                       ;    5.700                                                  ;
+; Clock control block ; 14.52 mW                          ; 0.00 mW                     ; --                             ; 14.52 mW                      ;  100.000                                                  ;
+; Register cell       ; 15.96 mW                          ; 10.10 mW                    ; --                             ; 5.86 mW                       ;    6.286                                                  ;
+; I/O                 ; 175.28 mW                         ; 27.40 mW                    ; 135.61 mW                      ; 12.27 mW                      ;   10.656                                                  ;
++---------------------+-----------------------------------+-----------------------------+--------------------------------+-------------------------------+-----------------------------------------------------------+
+(1) The "Block Thermal Static Power" for all block types except Pins and the Voltage Regulator, if one exists, is part of the "Core Static Thermal Power Dissipation" value found on the PowerPlay Power Analyzer-->Summary report panel. The "Core Static Thermal Power Dissipation" also contains the thermal static power dissipated by the routing.
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Thermal Power Dissipation by Hierarchy                                                                                                                                                                                                                                                               ;
++-------------------------------------------------+--------------------------------------+---------------------------------+-----------------------------------+-----------------------------------+---------------------------------------------------------------------------------------------------+
+; Compilation Hierarchy Node                      ; Total Thermal Power by Hierarchy (1) ; Block Thermal Dynamic Power (1) ; Block Thermal Static Power (1)(2) ; Routing Thermal Dynamic Power (1) ; Full Hierarchy Name                                                                               ;
++-------------------------------------------------+--------------------------------------+---------------------------------+-----------------------------------+-----------------------------------+---------------------------------------------------------------------------------------------------+
+; |corelet                                        ; 230.28 mW (191.62 mW)                ; 54.30 mW (27.82 mW)             ; 135.61 mW (135.61 mW)             ; 40.37 mW (28.18 mW)               ; |corelet                                                                                          ;
+;     |mac_array:array                            ; 18.41 mW (0.00 mW)                   ; 10.93 mW (0.00 mW)              ; --                                ; 7.48 mW (0.00 mW)                 ; |corelet|mac_array:array                                                                          ;
+;         |mac_tile:rows[0].cols[0].pe            ; 0.24 mW (0.20 mW)                    ; 0.15 mW (0.12 mW)               ; --                                ; 0.09 mW (0.08 mW)                 ; |corelet|mac_array:array|mac_tile:rows[0].cols[0].pe                                              ;
+;             |mac:m                              ; 0.04 mW (0.00 mW)                    ; 0.03 mW (0.00 mW)               ; --                                ; 0.01 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[0].cols[0].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.04 mW (0.00 mW)                    ; 0.03 mW (0.00 mW)               ; --                                ; 0.01 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[0].cols[0].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.04 mW (0.04 mW)                    ; 0.03 mW (0.03 mW)               ; --                                ; 0.01 mW (0.01 mW)                 ; |corelet|mac_array:array|mac_tile:rows[0].cols[0].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[0].cols[1].pe            ; 0.20 mW (0.15 mW)                    ; 0.13 mW (0.09 mW)               ; --                                ; 0.07 mW (0.06 mW)                 ; |corelet|mac_array:array|mac_tile:rows[0].cols[1].pe                                              ;
+;             |mac:m                              ; 0.05 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.01 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[0].cols[1].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.05 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.01 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[0].cols[1].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.05 mW (0.05 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.01 mW (0.01 mW)                 ; |corelet|mac_array:array|mac_tile:rows[0].cols[1].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[0].cols[2].pe            ; 0.19 mW (0.14 mW)                    ; 0.13 mW (0.09 mW)               ; --                                ; 0.06 mW (0.05 mW)                 ; |corelet|mac_array:array|mac_tile:rows[0].cols[2].pe                                              ;
+;             |mac:m                              ; 0.05 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.01 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[0].cols[2].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.05 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.01 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[0].cols[2].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.05 mW (0.05 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.01 mW (0.01 mW)                 ; |corelet|mac_array:array|mac_tile:rows[0].cols[2].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[0].cols[3].pe            ; 0.21 mW (0.15 mW)                    ; 0.14 mW (0.10 mW)               ; --                                ; 0.07 mW (0.05 mW)                 ; |corelet|mac_array:array|mac_tile:rows[0].cols[3].pe                                              ;
+;             |mac:m                              ; 0.06 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[0].cols[3].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.06 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[0].cols[3].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.06 mW (0.06 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.02 mW (0.02 mW)                 ; |corelet|mac_array:array|mac_tile:rows[0].cols[3].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[0].cols[4].pe            ; 0.23 mW (0.18 mW)                    ; 0.17 mW (0.13 mW)               ; --                                ; 0.07 mW (0.05 mW)                 ; |corelet|mac_array:array|mac_tile:rows[0].cols[4].pe                                              ;
+;             |mac:m                              ; 0.05 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.01 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[0].cols[4].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.05 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.01 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[0].cols[4].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.05 mW (0.05 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.01 mW (0.01 mW)                 ; |corelet|mac_array:array|mac_tile:rows[0].cols[4].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[0].cols[5].pe            ; 0.21 mW (0.16 mW)                    ; 0.14 mW (0.11 mW)               ; --                                ; 0.06 mW (0.05 mW)                 ; |corelet|mac_array:array|mac_tile:rows[0].cols[5].pe                                              ;
+;             |mac:m                              ; 0.05 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.01 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[0].cols[5].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.05 mW (0.00 mW)                    ; 0.03 mW (0.00 mW)               ; --                                ; 0.01 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[0].cols[5].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.05 mW (0.05 mW)                    ; 0.03 mW (0.03 mW)               ; --                                ; 0.01 mW (0.01 mW)                 ; |corelet|mac_array:array|mac_tile:rows[0].cols[5].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[0].cols[6].pe            ; 0.22 mW (0.16 mW)                    ; 0.15 mW (0.11 mW)               ; --                                ; 0.06 mW (0.05 mW)                 ; |corelet|mac_array:array|mac_tile:rows[0].cols[6].pe                                              ;
+;             |mac:m                              ; 0.06 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[0].cols[6].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.05 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.01 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[0].cols[6].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.05 mW (0.05 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.01 mW (0.01 mW)                 ; |corelet|mac_array:array|mac_tile:rows[0].cols[6].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[0].cols[7].pe            ; 0.13 mW (0.08 mW)                    ; 0.10 mW (0.06 mW)               ; --                                ; 0.03 mW (0.01 mW)                 ; |corelet|mac_array:array|mac_tile:rows[0].cols[7].pe                                              ;
+;             |mac:m                              ; 0.05 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.01 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[0].cols[7].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.05 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.01 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[0].cols[7].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.05 mW (0.05 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.01 mW (0.01 mW)                 ; |corelet|mac_array:array|mac_tile:rows[0].cols[7].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[1].cols[0].pe            ; 0.23 mW (0.18 mW)                    ; 0.13 mW (0.10 mW)               ; --                                ; 0.10 mW (0.07 mW)                 ; |corelet|mac_array:array|mac_tile:rows[1].cols[0].pe                                              ;
+;             |mac:m                              ; 0.05 mW (0.00 mW)                    ; 0.03 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[1].cols[0].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.05 mW (0.00 mW)                    ; 0.03 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[1].cols[0].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.05 mW (0.05 mW)                    ; 0.03 mW (0.03 mW)               ; --                                ; 0.02 mW (0.02 mW)                 ; |corelet|mac_array:array|mac_tile:rows[1].cols[0].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[1].cols[1].pe            ; 0.26 mW (0.19 mW)                    ; 0.17 mW (0.12 mW)               ; --                                ; 0.10 mW (0.06 mW)                 ; |corelet|mac_array:array|mac_tile:rows[1].cols[1].pe                                              ;
+;             |mac:m                              ; 0.08 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.04 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[1].cols[1].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.08 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.03 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[1].cols[1].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.08 mW (0.08 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.03 mW (0.03 mW)                 ; |corelet|mac_array:array|mac_tile:rows[1].cols[1].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[1].cols[2].pe            ; 0.23 mW (0.16 mW)                    ; 0.15 mW (0.11 mW)               ; --                                ; 0.08 mW (0.06 mW)                 ; |corelet|mac_array:array|mac_tile:rows[1].cols[2].pe                                              ;
+;             |mac:m                              ; 0.06 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[1].cols[2].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.06 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[1].cols[2].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.06 mW (0.06 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.02 mW (0.02 mW)                 ; |corelet|mac_array:array|mac_tile:rows[1].cols[2].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[1].cols[3].pe            ; 0.25 mW (0.20 mW)                    ; 0.13 mW (0.10 mW)               ; --                                ; 0.12 mW (0.10 mW)                 ; |corelet|mac_array:array|mac_tile:rows[1].cols[3].pe                                              ;
+;             |mac:m                              ; 0.05 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[1].cols[3].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.05 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[1].cols[3].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.05 mW (0.05 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.02 mW (0.02 mW)                 ; |corelet|mac_array:array|mac_tile:rows[1].cols[3].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[1].cols[4].pe            ; 0.25 mW (0.19 mW)                    ; 0.16 mW (0.12 mW)               ; --                                ; 0.09 mW (0.07 mW)                 ; |corelet|mac_array:array|mac_tile:rows[1].cols[4].pe                                              ;
+;             |mac:m                              ; 0.06 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[1].cols[4].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.06 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[1].cols[4].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.06 mW (0.06 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.02 mW (0.02 mW)                 ; |corelet|mac_array:array|mac_tile:rows[1].cols[4].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[1].cols[5].pe            ; 0.22 mW (0.16 mW)                    ; 0.14 mW (0.10 mW)               ; --                                ; 0.09 mW (0.07 mW)                 ; |corelet|mac_array:array|mac_tile:rows[1].cols[5].pe                                              ;
+;             |mac:m                              ; 0.06 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[1].cols[5].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.06 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[1].cols[5].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.06 mW (0.06 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.02 mW (0.02 mW)                 ; |corelet|mac_array:array|mac_tile:rows[1].cols[5].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[1].cols[6].pe            ; 0.26 mW (0.20 mW)                    ; 0.14 mW (0.10 mW)               ; --                                ; 0.11 mW (0.09 mW)                 ; |corelet|mac_array:array|mac_tile:rows[1].cols[6].pe                                              ;
+;             |mac:m                              ; 0.06 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[1].cols[6].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.06 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[1].cols[6].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.06 mW (0.06 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.02 mW (0.02 mW)                 ; |corelet|mac_array:array|mac_tile:rows[1].cols[6].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[1].cols[7].pe            ; 0.17 mW (0.10 mW)                    ; 0.10 mW (0.06 mW)               ; --                                ; 0.07 mW (0.04 mW)                 ; |corelet|mac_array:array|mac_tile:rows[1].cols[7].pe                                              ;
+;             |mac:m                              ; 0.07 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.03 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[1].cols[7].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.07 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.03 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[1].cols[7].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.07 mW (0.07 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.03 mW (0.03 mW)                 ; |corelet|mac_array:array|mac_tile:rows[1].cols[7].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[2].cols[0].pe            ; 0.26 mW (0.21 mW)                    ; 0.15 mW (0.12 mW)               ; --                                ; 0.11 mW (0.09 mW)                 ; |corelet|mac_array:array|mac_tile:rows[2].cols[0].pe                                              ;
+;             |mac:m                              ; 0.05 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[2].cols[0].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.05 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[2].cols[0].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.05 mW (0.05 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.02 mW (0.02 mW)                 ; |corelet|mac_array:array|mac_tile:rows[2].cols[0].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[2].cols[1].pe            ; 0.24 mW (0.17 mW)                    ; 0.16 mW (0.12 mW)               ; --                                ; 0.07 mW (0.05 mW)                 ; |corelet|mac_array:array|mac_tile:rows[2].cols[1].pe                                              ;
+;             |mac:m                              ; 0.06 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.03 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[2].cols[1].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.06 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[2].cols[1].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.06 mW (0.06 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.02 mW (0.02 mW)                 ; |corelet|mac_array:array|mac_tile:rows[2].cols[1].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[2].cols[2].pe            ; 0.24 mW (0.17 mW)                    ; 0.17 mW (0.13 mW)               ; --                                ; 0.08 mW (0.04 mW)                 ; |corelet|mac_array:array|mac_tile:rows[2].cols[2].pe                                              ;
+;             |mac:m                              ; 0.07 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.03 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[2].cols[2].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.07 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.03 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[2].cols[2].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.07 mW (0.07 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.03 mW (0.03 mW)                 ; |corelet|mac_array:array|mac_tile:rows[2].cols[2].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[2].cols[3].pe            ; 0.21 mW (0.16 mW)                    ; 0.15 mW (0.11 mW)               ; --                                ; 0.07 mW (0.05 mW)                 ; |corelet|mac_array:array|mac_tile:rows[2].cols[3].pe                                              ;
+;             |mac:m                              ; 0.05 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[2].cols[3].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.05 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[2].cols[3].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.05 mW (0.05 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.02 mW (0.02 mW)                 ; |corelet|mac_array:array|mac_tile:rows[2].cols[3].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[2].cols[4].pe            ; 0.22 mW (0.17 mW)                    ; 0.15 mW (0.11 mW)               ; --                                ; 0.08 mW (0.06 mW)                 ; |corelet|mac_array:array|mac_tile:rows[2].cols[4].pe                                              ;
+;             |mac:m                              ; 0.06 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[2].cols[4].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.05 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[2].cols[4].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.05 mW (0.05 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.02 mW (0.02 mW)                 ; |corelet|mac_array:array|mac_tile:rows[2].cols[4].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[2].cols[5].pe            ; 0.23 mW (0.17 mW)                    ; 0.16 mW (0.12 mW)               ; --                                ; 0.07 mW (0.05 mW)                 ; |corelet|mac_array:array|mac_tile:rows[2].cols[5].pe                                              ;
+;             |mac:m                              ; 0.06 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[2].cols[5].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.06 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[2].cols[5].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.06 mW (0.06 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.02 mW (0.02 mW)                 ; |corelet|mac_array:array|mac_tile:rows[2].cols[5].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[2].cols[6].pe            ; 0.26 mW (0.19 mW)                    ; 0.16 mW (0.13 mW)               ; --                                ; 0.10 mW (0.07 mW)                 ; |corelet|mac_array:array|mac_tile:rows[2].cols[6].pe                                              ;
+;             |mac:m                              ; 0.07 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.03 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[2].cols[6].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.07 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.03 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[2].cols[6].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.07 mW (0.07 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.03 mW (0.03 mW)                 ; |corelet|mac_array:array|mac_tile:rows[2].cols[6].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[2].cols[7].pe            ; 0.20 mW (0.12 mW)                    ; 0.11 mW (0.07 mW)               ; --                                ; 0.09 mW (0.05 mW)                 ; |corelet|mac_array:array|mac_tile:rows[2].cols[7].pe                                              ;
+;             |mac:m                              ; 0.08 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.04 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[2].cols[7].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.08 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.04 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[2].cols[7].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.08 mW (0.08 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.04 mW (0.04 mW)                 ; |corelet|mac_array:array|mac_tile:rows[2].cols[7].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[3].cols[0].pe            ; 0.31 mW (0.23 mW)                    ; 0.18 mW (0.14 mW)               ; --                                ; 0.13 mW (0.09 mW)                 ; |corelet|mac_array:array|mac_tile:rows[3].cols[0].pe                                              ;
+;             |mac:m                              ; 0.08 mW (0.01 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.04 mW (0.01 mW)                 ; |corelet|mac_array:array|mac_tile:rows[3].cols[0].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.07 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.03 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[3].cols[0].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.07 mW (0.07 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.03 mW (0.03 mW)                 ; |corelet|mac_array:array|mac_tile:rows[3].cols[0].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[3].cols[1].pe            ; 0.26 mW (0.19 mW)                    ; 0.17 mW (0.13 mW)               ; --                                ; 0.09 mW (0.06 mW)                 ; |corelet|mac_array:array|mac_tile:rows[3].cols[1].pe                                              ;
+;             |mac:m                              ; 0.07 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.03 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[3].cols[1].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.07 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.03 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[3].cols[1].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.07 mW (0.07 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.03 mW (0.03 mW)                 ; |corelet|mac_array:array|mac_tile:rows[3].cols[1].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[3].cols[2].pe            ; 0.25 mW (0.19 mW)                    ; 0.17 mW (0.13 mW)               ; --                                ; 0.09 mW (0.07 mW)                 ; |corelet|mac_array:array|mac_tile:rows[3].cols[2].pe                                              ;
+;             |mac:m                              ; 0.06 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[3].cols[2].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.06 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[3].cols[2].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.06 mW (0.06 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.02 mW (0.02 mW)                 ; |corelet|mac_array:array|mac_tile:rows[3].cols[2].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[3].cols[3].pe            ; 0.27 mW (0.20 mW)                    ; 0.18 mW (0.14 mW)               ; --                                ; 0.09 mW (0.06 mW)                 ; |corelet|mac_array:array|mac_tile:rows[3].cols[3].pe                                              ;
+;             |mac:m                              ; 0.07 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.03 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[3].cols[3].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.07 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.03 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[3].cols[3].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.07 mW (0.07 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.03 mW (0.03 mW)                 ; |corelet|mac_array:array|mac_tile:rows[3].cols[3].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[3].cols[4].pe            ; 0.24 mW (0.18 mW)                    ; 0.15 mW (0.11 mW)               ; --                                ; 0.09 mW (0.07 mW)                 ; |corelet|mac_array:array|mac_tile:rows[3].cols[4].pe                                              ;
+;             |mac:m                              ; 0.06 mW (0.01 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.03 mW (0.01 mW)                 ; |corelet|mac_array:array|mac_tile:rows[3].cols[4].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.06 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[3].cols[4].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.06 mW (0.06 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.02 mW (0.02 mW)                 ; |corelet|mac_array:array|mac_tile:rows[3].cols[4].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[3].cols[5].pe            ; 0.26 mW (0.19 mW)                    ; 0.17 mW (0.13 mW)               ; --                                ; 0.10 mW (0.06 mW)                 ; |corelet|mac_array:array|mac_tile:rows[3].cols[5].pe                                              ;
+;             |mac:m                              ; 0.07 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.03 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[3].cols[5].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.07 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.03 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[3].cols[5].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.07 mW (0.07 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.03 mW (0.03 mW)                 ; |corelet|mac_array:array|mac_tile:rows[3].cols[5].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[3].cols[6].pe            ; 0.21 mW (0.15 mW)                    ; 0.15 mW (0.11 mW)               ; --                                ; 0.06 mW (0.04 mW)                 ; |corelet|mac_array:array|mac_tile:rows[3].cols[6].pe                                              ;
+;             |mac:m                              ; 0.06 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[3].cols[6].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.06 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[3].cols[6].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.06 mW (0.06 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.02 mW (0.02 mW)                 ; |corelet|mac_array:array|mac_tile:rows[3].cols[6].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[3].cols[7].pe            ; 0.16 mW (0.09 mW)                    ; 0.12 mW (0.07 mW)               ; --                                ; 0.05 mW (0.02 mW)                 ; |corelet|mac_array:array|mac_tile:rows[3].cols[7].pe                                              ;
+;             |mac:m                              ; 0.07 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.03 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[3].cols[7].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.07 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.03 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[3].cols[7].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.07 mW (0.07 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.03 mW (0.03 mW)                 ; |corelet|mac_array:array|mac_tile:rows[3].cols[7].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[4].cols[0].pe            ; 0.28 mW (0.23 mW)                    ; 0.17 mW (0.14 mW)               ; --                                ; 0.11 mW (0.09 mW)                 ; |corelet|mac_array:array|mac_tile:rows[4].cols[0].pe                                              ;
+;             |mac:m                              ; 0.06 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[4].cols[0].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.06 mW (0.00 mW)                    ; 0.03 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[4].cols[0].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.06 mW (0.06 mW)                    ; 0.03 mW (0.03 mW)               ; --                                ; 0.02 mW (0.02 mW)                 ; |corelet|mac_array:array|mac_tile:rows[4].cols[0].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[4].cols[1].pe            ; 0.29 mW (0.22 mW)                    ; 0.18 mW (0.14 mW)               ; --                                ; 0.12 mW (0.08 mW)                 ; |corelet|mac_array:array|mac_tile:rows[4].cols[1].pe                                              ;
+;             |mac:m                              ; 0.07 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.03 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[4].cols[1].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.07 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.03 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[4].cols[1].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.07 mW (0.07 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.03 mW (0.03 mW)                 ; |corelet|mac_array:array|mac_tile:rows[4].cols[1].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[4].cols[2].pe            ; 0.25 mW (0.19 mW)                    ; 0.16 mW (0.12 mW)               ; --                                ; 0.09 mW (0.07 mW)                 ; |corelet|mac_array:array|mac_tile:rows[4].cols[2].pe                                              ;
+;             |mac:m                              ; 0.06 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[4].cols[2].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.06 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[4].cols[2].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.06 mW (0.06 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.02 mW (0.02 mW)                 ; |corelet|mac_array:array|mac_tile:rows[4].cols[2].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[4].cols[3].pe            ; 0.26 mW (0.18 mW)                    ; 0.17 mW (0.13 mW)               ; --                                ; 0.09 mW (0.05 mW)                 ; |corelet|mac_array:array|mac_tile:rows[4].cols[3].pe                                              ;
+;             |mac:m                              ; 0.07 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.03 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[4].cols[3].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.07 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.03 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[4].cols[3].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.07 mW (0.07 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.03 mW (0.03 mW)                 ; |corelet|mac_array:array|mac_tile:rows[4].cols[3].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[4].cols[4].pe            ; 0.24 mW (0.18 mW)                    ; 0.16 mW (0.12 mW)               ; --                                ; 0.08 mW (0.05 mW)                 ; |corelet|mac_array:array|mac_tile:rows[4].cols[4].pe                                              ;
+;             |mac:m                              ; 0.06 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[4].cols[4].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.06 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[4].cols[4].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.06 mW (0.06 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.02 mW (0.02 mW)                 ; |corelet|mac_array:array|mac_tile:rows[4].cols[4].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[4].cols[5].pe            ; 0.28 mW (0.21 mW)                    ; 0.17 mW (0.13 mW)               ; --                                ; 0.12 mW (0.09 mW)                 ; |corelet|mac_array:array|mac_tile:rows[4].cols[5].pe                                              ;
+;             |mac:m                              ; 0.07 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.03 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[4].cols[5].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.07 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.03 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[4].cols[5].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.07 mW (0.07 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.03 mW (0.03 mW)                 ; |corelet|mac_array:array|mac_tile:rows[4].cols[5].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[4].cols[6].pe            ; 0.25 mW (0.18 mW)                    ; 0.17 mW (0.13 mW)               ; --                                ; 0.08 mW (0.06 mW)                 ; |corelet|mac_array:array|mac_tile:rows[4].cols[6].pe                                              ;
+;             |mac:m                              ; 0.06 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[4].cols[6].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.06 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[4].cols[6].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.06 mW (0.06 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.02 mW (0.02 mW)                 ; |corelet|mac_array:array|mac_tile:rows[4].cols[6].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[4].cols[7].pe            ; 0.17 mW (0.11 mW)                    ; 0.12 mW (0.08 mW)               ; --                                ; 0.06 mW (0.03 mW)                 ; |corelet|mac_array:array|mac_tile:rows[4].cols[7].pe                                              ;
+;             |mac:m                              ; 0.06 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.03 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[4].cols[7].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.06 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[4].cols[7].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.06 mW (0.06 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.02 mW (0.02 mW)                 ; |corelet|mac_array:array|mac_tile:rows[4].cols[7].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[5].cols[0].pe            ; 0.27 mW (0.22 mW)                    ; 0.17 mW (0.13 mW)               ; --                                ; 0.11 mW (0.08 mW)                 ; |corelet|mac_array:array|mac_tile:rows[5].cols[0].pe                                              ;
+;             |mac:m                              ; 0.06 mW (0.00 mW)                    ; 0.03 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[5].cols[0].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.05 mW (0.00 mW)                    ; 0.03 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[5].cols[0].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.05 mW (0.05 mW)                    ; 0.03 mW (0.03 mW)               ; --                                ; 0.02 mW (0.02 mW)                 ; |corelet|mac_array:array|mac_tile:rows[5].cols[0].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[5].cols[1].pe            ; 0.30 mW (0.22 mW)                    ; 0.18 mW (0.14 mW)               ; --                                ; 0.12 mW (0.08 mW)                 ; |corelet|mac_array:array|mac_tile:rows[5].cols[1].pe                                              ;
+;             |mac:m                              ; 0.07 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.03 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[5].cols[1].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.07 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.03 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[5].cols[1].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.07 mW (0.07 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.03 mW (0.03 mW)                 ; |corelet|mac_array:array|mac_tile:rows[5].cols[1].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[5].cols[2].pe            ; 0.30 mW (0.24 mW)                    ; 0.18 mW (0.14 mW)               ; --                                ; 0.12 mW (0.10 mW)                 ; |corelet|mac_array:array|mac_tile:rows[5].cols[2].pe                                              ;
+;             |mac:m                              ; 0.06 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[5].cols[2].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.06 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[5].cols[2].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.06 mW (0.06 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.02 mW (0.02 mW)                 ; |corelet|mac_array:array|mac_tile:rows[5].cols[2].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[5].cols[3].pe            ; 0.28 mW (0.20 mW)                    ; 0.17 mW (0.13 mW)               ; --                                ; 0.10 mW (0.07 mW)                 ; |corelet|mac_array:array|mac_tile:rows[5].cols[3].pe                                              ;
+;             |mac:m                              ; 0.08 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.04 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[5].cols[3].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.08 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.04 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[5].cols[3].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.08 mW (0.08 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.04 mW (0.04 mW)                 ; |corelet|mac_array:array|mac_tile:rows[5].cols[3].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[5].cols[4].pe            ; 0.31 mW (0.21 mW)                    ; 0.20 mW (0.15 mW)               ; --                                ; 0.11 mW (0.06 mW)                 ; |corelet|mac_array:array|mac_tile:rows[5].cols[4].pe                                              ;
+;             |mac:m                              ; 0.10 mW (0.00 mW)                    ; 0.05 mW (0.00 mW)               ; --                                ; 0.06 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[5].cols[4].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.10 mW (0.00 mW)                    ; 0.05 mW (0.00 mW)               ; --                                ; 0.06 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[5].cols[4].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.10 mW (0.10 mW)                    ; 0.05 mW (0.05 mW)               ; --                                ; 0.06 mW (0.06 mW)                 ; |corelet|mac_array:array|mac_tile:rows[5].cols[4].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[5].cols[5].pe            ; 0.35 mW (0.29 mW)                    ; 0.16 mW (0.12 mW)               ; --                                ; 0.19 mW (0.16 mW)                 ; |corelet|mac_array:array|mac_tile:rows[5].cols[5].pe                                              ;
+;             |mac:m                              ; 0.06 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.03 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[5].cols[5].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.06 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.03 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[5].cols[5].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.06 mW (0.06 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.03 mW (0.03 mW)                 ; |corelet|mac_array:array|mac_tile:rows[5].cols[5].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[5].cols[6].pe            ; 0.29 mW (0.22 mW)                    ; 0.18 mW (0.14 mW)               ; --                                ; 0.11 mW (0.08 mW)                 ; |corelet|mac_array:array|mac_tile:rows[5].cols[6].pe                                              ;
+;             |mac:m                              ; 0.07 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.03 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[5].cols[6].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.07 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.03 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[5].cols[6].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.07 mW (0.07 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.03 mW (0.03 mW)                 ; |corelet|mac_array:array|mac_tile:rows[5].cols[6].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[5].cols[7].pe            ; 0.22 mW (0.14 mW)                    ; 0.12 mW (0.08 mW)               ; --                                ; 0.09 mW (0.06 mW)                 ; |corelet|mac_array:array|mac_tile:rows[5].cols[7].pe                                              ;
+;             |mac:m                              ; 0.08 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.04 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[5].cols[7].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.08 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.03 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[5].cols[7].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.08 mW (0.08 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.03 mW (0.03 mW)                 ; |corelet|mac_array:array|mac_tile:rows[5].cols[7].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[6].cols[0].pe            ; 0.34 mW (0.24 mW)                    ; 0.20 mW (0.15 mW)               ; --                                ; 0.14 mW (0.09 mW)                 ; |corelet|mac_array:array|mac_tile:rows[6].cols[0].pe                                              ;
+;             |mac:m                              ; 0.10 mW (0.06 mW)                    ; 0.06 mW (0.02 mW)               ; --                                ; 0.05 mW (0.03 mW)                 ; |corelet|mac_array:array|mac_tile:rows[6].cols[0].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.05 mW (0.00 mW)                    ; 0.03 mW (0.00 mW)               ; --                                ; 0.01 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[6].cols[0].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.05 mW (0.05 mW)                    ; 0.03 mW (0.03 mW)               ; --                                ; 0.01 mW (0.01 mW)                 ; |corelet|mac_array:array|mac_tile:rows[6].cols[0].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[6].cols[1].pe            ; 0.42 mW (0.26 mW)                    ; 0.23 mW (0.17 mW)               ; --                                ; 0.18 mW (0.09 mW)                 ; |corelet|mac_array:array|mac_tile:rows[6].cols[1].pe                                              ;
+;             |mac:m                              ; 0.15 mW (0.08 mW)                    ; 0.07 mW (0.03 mW)               ; --                                ; 0.09 mW (0.05 mW)                 ; |corelet|mac_array:array|mac_tile:rows[6].cols[1].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.07 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.03 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[6].cols[1].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.07 mW (0.07 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.03 mW (0.03 mW)                 ; |corelet|mac_array:array|mac_tile:rows[6].cols[1].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[6].cols[2].pe            ; 0.35 mW (0.24 mW)                    ; 0.21 mW (0.16 mW)               ; --                                ; 0.14 mW (0.08 mW)                 ; |corelet|mac_array:array|mac_tile:rows[6].cols[2].pe                                              ;
+;             |mac:m                              ; 0.11 mW (0.06 mW)                    ; 0.06 mW (0.02 mW)               ; --                                ; 0.05 mW (0.04 mW)                 ; |corelet|mac_array:array|mac_tile:rows[6].cols[2].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.05 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[6].cols[2].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.05 mW (0.05 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.02 mW (0.02 mW)                 ; |corelet|mac_array:array|mac_tile:rows[6].cols[2].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[6].cols[3].pe            ; 0.39 mW (0.29 mW)                    ; 0.29 mW (0.23 mW)               ; --                                ; 0.10 mW (0.06 mW)                 ; |corelet|mac_array:array|mac_tile:rows[6].cols[3].pe                                              ;
+;             |mac:m                              ; 0.10 mW (0.04 mW)                    ; 0.06 mW (0.02 mW)               ; --                                ; 0.04 mW (0.02 mW)                 ; |corelet|mac_array:array|mac_tile:rows[6].cols[3].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.06 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[6].cols[3].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.06 mW (0.06 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.02 mW (0.02 mW)                 ; |corelet|mac_array:array|mac_tile:rows[6].cols[3].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[6].cols[4].pe            ; 0.34 mW (0.23 mW)                    ; 0.22 mW (0.16 mW)               ; --                                ; 0.11 mW (0.07 mW)                 ; |corelet|mac_array:array|mac_tile:rows[6].cols[4].pe                                              ;
+;             |mac:m                              ; 0.11 mW (0.05 mW)                    ; 0.06 mW (0.02 mW)               ; --                                ; 0.05 mW (0.03 mW)                 ; |corelet|mac_array:array|mac_tile:rows[6].cols[4].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.05 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[6].cols[4].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.05 mW (0.05 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.02 mW (0.02 mW)                 ; |corelet|mac_array:array|mac_tile:rows[6].cols[4].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[6].cols[5].pe            ; 0.41 mW (0.27 mW)                    ; 0.24 mW (0.18 mW)               ; --                                ; 0.17 mW (0.09 mW)                 ; |corelet|mac_array:array|mac_tile:rows[6].cols[5].pe                                              ;
+;             |mac:m                              ; 0.13 mW (0.07 mW)                    ; 0.06 mW (0.02 mW)               ; --                                ; 0.08 mW (0.05 mW)                 ; |corelet|mac_array:array|mac_tile:rows[6].cols[5].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.06 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[6].cols[5].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.06 mW (0.06 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.02 mW (0.02 mW)                 ; |corelet|mac_array:array|mac_tile:rows[6].cols[5].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[6].cols[6].pe            ; 0.36 mW (0.24 mW)                    ; 0.23 mW (0.17 mW)               ; --                                ; 0.13 mW (0.07 mW)                 ; |corelet|mac_array:array|mac_tile:rows[6].cols[6].pe                                              ;
+;             |mac:m                              ; 0.12 mW (0.05 mW)                    ; 0.07 mW (0.03 mW)               ; --                                ; 0.05 mW (0.03 mW)                 ; |corelet|mac_array:array|mac_tile:rows[6].cols[6].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.07 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.03 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[6].cols[6].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.07 mW (0.07 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.03 mW (0.03 mW)                 ; |corelet|mac_array:array|mac_tile:rows[6].cols[6].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[6].cols[7].pe            ; 0.23 mW (0.13 mW)                    ; 0.16 mW (0.10 mW)               ; --                                ; 0.07 mW (0.03 mW)                 ; |corelet|mac_array:array|mac_tile:rows[6].cols[7].pe                                              ;
+;             |mac:m                              ; 0.10 mW (0.05 mW)                    ; 0.06 mW (0.02 mW)               ; --                                ; 0.04 mW (0.02 mW)                 ; |corelet|mac_array:array|mac_tile:rows[6].cols[7].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.06 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[6].cols[7].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.06 mW (0.06 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.02 mW (0.02 mW)                 ; |corelet|mac_array:array|mac_tile:rows[6].cols[7].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[7].cols[0].pe            ; 0.68 mW (0.62 mW)                    ; 0.21 mW (0.18 mW)               ; --                                ; 0.47 mW (0.44 mW)                 ; |corelet|mac_array:array|mac_tile:rows[7].cols[0].pe                                              ;
+;             |mac:m                              ; 0.06 mW (0.00 mW)                    ; 0.03 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[7].cols[0].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.06 mW (0.00 mW)                    ; 0.03 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[7].cols[0].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.06 mW (0.06 mW)                    ; 0.03 mW (0.03 mW)               ; --                                ; 0.02 mW (0.02 mW)                 ; |corelet|mac_array:array|mac_tile:rows[7].cols[0].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[7].cols[1].pe            ; 0.50 mW (0.38 mW)                    ; 0.23 mW (0.19 mW)               ; --                                ; 0.28 mW (0.20 mW)                 ; |corelet|mac_array:array|mac_tile:rows[7].cols[1].pe                                              ;
+;             |mac:m                              ; 0.12 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.08 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[7].cols[1].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.12 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.08 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[7].cols[1].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.12 mW (0.12 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.08 mW (0.08 mW)                 ; |corelet|mac_array:array|mac_tile:rows[7].cols[1].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[7].cols[2].pe            ; 0.48 mW (0.38 mW)                    ; 0.24 mW (0.19 mW)               ; --                                ; 0.25 mW (0.19 mW)                 ; |corelet|mac_array:array|mac_tile:rows[7].cols[2].pe                                              ;
+;             |mac:m                              ; 0.10 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.06 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[7].cols[2].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.10 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.06 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[7].cols[2].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.10 mW (0.10 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.06 mW (0.06 mW)                 ; |corelet|mac_array:array|mac_tile:rows[7].cols[2].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[7].cols[3].pe            ; 0.38 mW (0.32 mW)                    ; 0.22 mW (0.18 mW)               ; --                                ; 0.16 mW (0.13 mW)                 ; |corelet|mac_array:array|mac_tile:rows[7].cols[3].pe                                              ;
+;             |mac:m                              ; 0.06 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[7].cols[3].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.06 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[7].cols[3].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.06 mW (0.06 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.02 mW (0.02 mW)                 ; |corelet|mac_array:array|mac_tile:rows[7].cols[3].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[7].cols[4].pe            ; 0.37 mW (0.30 mW)                    ; 0.21 mW (0.17 mW)               ; --                                ; 0.15 mW (0.12 mW)                 ; |corelet|mac_array:array|mac_tile:rows[7].cols[4].pe                                              ;
+;             |mac:m                              ; 0.07 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.03 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[7].cols[4].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.07 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.03 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[7].cols[4].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.07 mW (0.07 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.03 mW (0.03 mW)                 ; |corelet|mac_array:array|mac_tile:rows[7].cols[4].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[7].cols[5].pe            ; 0.48 mW (0.36 mW)                    ; 0.23 mW (0.18 mW)               ; --                                ; 0.26 mW (0.18 mW)                 ; |corelet|mac_array:array|mac_tile:rows[7].cols[5].pe                                              ;
+;             |mac:m                              ; 0.12 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.08 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[7].cols[5].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.12 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.08 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[7].cols[5].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.12 mW (0.12 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.08 mW (0.08 mW)                 ; |corelet|mac_array:array|mac_tile:rows[7].cols[5].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[7].cols[6].pe            ; 0.41 mW (0.32 mW)                    ; 0.23 mW (0.18 mW)               ; --                                ; 0.18 mW (0.14 mW)                 ; |corelet|mac_array:array|mac_tile:rows[7].cols[6].pe                                              ;
+;             |mac:m                              ; 0.08 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.04 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[7].cols[6].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.08 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.04 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[7].cols[6].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.08 mW (0.08 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.04 mW (0.04 mW)                 ; |corelet|mac_array:array|mac_tile:rows[7].cols[6].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;         |mac_tile:rows[7].cols[7].pe            ; 0.59 mW (0.52 mW)                    ; 0.17 mW (0.13 mW)               ; --                                ; 0.42 mW (0.39 mW)                 ; |corelet|mac_array:array|mac_tile:rows[7].cols[7].pe                                              ;
+;             |mac:m                              ; 0.07 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.03 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[7].cols[7].pe|mac:m                                        ;
+;                 |lpm_mult:Mult0                 ; 0.07 mW (0.00 mW)                    ; 0.04 mW (0.00 mW)               ; --                                ; 0.03 mW (0.00 mW)                 ; |corelet|mac_array:array|mac_tile:rows[7].cols[7].pe|mac:m|lpm_mult:Mult0                         ;
+;                     |mult_c5t:auto_generated    ; 0.07 mW (0.07 mW)                    ; 0.04 mW (0.04 mW)               ; --                                ; 0.03 mW (0.03 mW)                 ; |corelet|mac_array:array|mac_tile:rows[7].cols[7].pe|mac:m|lpm_mult:Mult0|mult_c5t:auto_generated ;
+;     |hard_block:auto_generated_inst             ; 0.00 mW (0.00 mW)                    ; 0.00 mW (0.00 mW)               ; --                                ; 0.00 mW (0.00 mW)                 ; |corelet|hard_block:auto_generated_inst                                                           ;
+;     |l0:input_fifo                              ; 7.21 mW (0.06 mW)                    ; 6.40 mW (0.03 mW)               ; --                                ; 0.80 mW (0.03 mW)                 ; |corelet|l0:input_fifo                                                                            ;
+;         |fifo:bank[0].f                         ; 1.05 mW (0.43 mW)                    ; 0.84 mW (0.22 mW)               ; --                                ; 0.21 mW (0.21 mW)                 ; |corelet|l0:input_fifo|fifo:bank[0].f                                                             ;
+;             |altsyncram:mem_rtl_0               ; 0.62 mW (0.00 mW)                    ; 0.62 mW (0.00 mW)               ; --                                ; 0.01 mW (0.00 mW)                 ; |corelet|l0:input_fifo|fifo:bank[0].f|altsyncram:mem_rtl_0                                        ;
+;                 |altsyncram_qdc1:auto_generated ; 0.62 mW (0.62 mW)                    ; 0.62 mW (0.62 mW)               ; --                                ; 0.01 mW (0.01 mW)                 ; |corelet|l0:input_fifo|fifo:bank[0].f|altsyncram:mem_rtl_0|altsyncram_qdc1:auto_generated         ;
+;         |fifo:bank[1].f                         ; 0.85 mW (0.23 mW)                    ; 0.79 mW (0.17 mW)               ; --                                ; 0.07 mW (0.05 mW)                 ; |corelet|l0:input_fifo|fifo:bank[1].f                                                             ;
+;             |altsyncram:mem_rtl_0               ; 0.63 mW (0.00 mW)                    ; 0.62 mW (0.00 mW)               ; --                                ; 0.01 mW (0.00 mW)                 ; |corelet|l0:input_fifo|fifo:bank[1].f|altsyncram:mem_rtl_0                                        ;
+;                 |altsyncram_qdc1:auto_generated ; 0.63 mW (0.63 mW)                    ; 0.62 mW (0.62 mW)               ; --                                ; 0.01 mW (0.01 mW)                 ; |corelet|l0:input_fifo|fifo:bank[1].f|altsyncram:mem_rtl_0|altsyncram_qdc1:auto_generated         ;
+;         |fifo:bank[2].f                         ; 0.88 mW (0.26 mW)                    ; 0.80 mW (0.19 mW)               ; --                                ; 0.08 mW (0.07 mW)                 ; |corelet|l0:input_fifo|fifo:bank[2].f                                                             ;
+;             |altsyncram:mem_rtl_0               ; 0.62 mW (0.00 mW)                    ; 0.62 mW (0.00 mW)               ; --                                ; 0.00 mW (0.00 mW)                 ; |corelet|l0:input_fifo|fifo:bank[2].f|altsyncram:mem_rtl_0                                        ;
+;                 |altsyncram_qdc1:auto_generated ; 0.62 mW (0.62 mW)                    ; 0.62 mW (0.62 mW)               ; --                                ; 0.00 mW (0.00 mW)                 ; |corelet|l0:input_fifo|fifo:bank[2].f|altsyncram:mem_rtl_0|altsyncram_qdc1:auto_generated         ;
+;         |fifo:bank[3].f                         ; 0.83 mW (0.21 mW)                    ; 0.77 mW (0.16 mW)               ; --                                ; 0.06 mW (0.05 mW)                 ; |corelet|l0:input_fifo|fifo:bank[3].f                                                             ;
+;             |altsyncram:mem_rtl_0               ; 0.62 mW (0.00 mW)                    ; 0.62 mW (0.00 mW)               ; --                                ; 0.01 mW (0.00 mW)                 ; |corelet|l0:input_fifo|fifo:bank[3].f|altsyncram:mem_rtl_0                                        ;
+;                 |altsyncram_qdc1:auto_generated ; 0.62 mW (0.62 mW)                    ; 0.62 mW (0.62 mW)               ; --                                ; 0.01 mW (0.01 mW)                 ; |corelet|l0:input_fifo|fifo:bank[3].f|altsyncram:mem_rtl_0|altsyncram_qdc1:auto_generated         ;
+;         |fifo:bank[4].f                         ; 0.87 mW (0.24 mW)                    ; 0.81 mW (0.19 mW)               ; --                                ; 0.06 mW (0.05 mW)                 ; |corelet|l0:input_fifo|fifo:bank[4].f                                                             ;
+;             |altsyncram:mem_rtl_0               ; 0.63 mW (0.00 mW)                    ; 0.62 mW (0.00 mW)               ; --                                ; 0.01 mW (0.00 mW)                 ; |corelet|l0:input_fifo|fifo:bank[4].f|altsyncram:mem_rtl_0                                        ;
+;                 |altsyncram_qdc1:auto_generated ; 0.63 mW (0.63 mW)                    ; 0.62 mW (0.62 mW)               ; --                                ; 0.01 mW (0.01 mW)                 ; |corelet|l0:input_fifo|fifo:bank[4].f|altsyncram:mem_rtl_0|altsyncram_qdc1:auto_generated         ;
+;         |fifo:bank[5].f                         ; 0.89 mW (0.26 mW)                    ; 0.81 mW (0.19 mW)               ; --                                ; 0.08 mW (0.07 mW)                 ; |corelet|l0:input_fifo|fifo:bank[5].f                                                             ;
+;             |altsyncram:mem_rtl_0               ; 0.62 mW (0.00 mW)                    ; 0.62 mW (0.00 mW)               ; --                                ; 0.01 mW (0.00 mW)                 ; |corelet|l0:input_fifo|fifo:bank[5].f|altsyncram:mem_rtl_0                                        ;
+;                 |altsyncram_qdc1:auto_generated ; 0.62 mW (0.62 mW)                    ; 0.62 mW (0.62 mW)               ; --                                ; 0.01 mW (0.01 mW)                 ; |corelet|l0:input_fifo|fifo:bank[5].f|altsyncram:mem_rtl_0|altsyncram_qdc1:auto_generated         ;
+;         |fifo:bank[6].f                         ; 0.86 mW (0.24 mW)                    ; 0.78 mW (0.16 mW)               ; --                                ; 0.08 mW (0.07 mW)                 ; |corelet|l0:input_fifo|fifo:bank[6].f                                                             ;
+;             |altsyncram:mem_rtl_0               ; 0.63 mW (0.00 mW)                    ; 0.62 mW (0.00 mW)               ; --                                ; 0.01 mW (0.00 mW)                 ; |corelet|l0:input_fifo|fifo:bank[6].f|altsyncram:mem_rtl_0                                        ;
+;                 |altsyncram_qdc1:auto_generated ; 0.63 mW (0.63 mW)                    ; 0.62 mW (0.62 mW)               ; --                                ; 0.01 mW (0.01 mW)                 ; |corelet|l0:input_fifo|fifo:bank[6].f|altsyncram:mem_rtl_0|altsyncram_qdc1:auto_generated         ;
+;         |fifo:bank[7].f                         ; 0.90 mW (0.28 mW)                    ; 0.78 mW (0.16 mW)               ; --                                ; 0.13 mW (0.12 mW)                 ; |corelet|l0:input_fifo|fifo:bank[7].f                                                             ;
+;             |altsyncram:mem_rtl_0               ; 0.62 mW (0.00 mW)                    ; 0.62 mW (0.00 mW)               ; --                                ; 0.01 mW (0.00 mW)                 ; |corelet|l0:input_fifo|fifo:bank[7].f|altsyncram:mem_rtl_0                                        ;
+;                 |altsyncram_qdc1:auto_generated ; 0.62 mW (0.62 mW)                    ; 0.62 mW (0.62 mW)               ; --                                ; 0.01 mW (0.01 mW)                 ; |corelet|l0:input_fifo|fifo:bank[7].f|altsyncram:mem_rtl_0|altsyncram_qdc1:auto_generated         ;
+;     |ofifo:output_fifo                          ; 8.10 mW (0.01 mW)                    ; 6.93 mW (0.01 mW)               ; --                                ; 1.17 mW (0.00 mW)                 ; |corelet|ofifo:output_fifo                                                                        ;
+;         |fifo:bank[0].f                         ; 1.53 mW (0.89 mW)                    ; 0.90 mW (0.28 mW)               ; --                                ; 0.63 mW (0.61 mW)                 ; |corelet|ofifo:output_fifo|fifo:bank[0].f                                                         ;
+;             |altsyncram:mem_rtl_0               ; 0.64 mW (0.00 mW)                    ; 0.62 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|ofifo:output_fifo|fifo:bank[0].f|altsyncram:mem_rtl_0                                    ;
+;                 |altsyncram_ugc1:auto_generated ; 0.64 mW (0.64 mW)                    ; 0.62 mW (0.62 mW)               ; --                                ; 0.02 mW (0.02 mW)                 ; |corelet|ofifo:output_fifo|fifo:bank[0].f|altsyncram:mem_rtl_0|altsyncram_ugc1:auto_generated     ;
+;         |fifo:bank[1].f                         ; 0.97 mW (0.33 mW)                    ; 0.89 mW (0.27 mW)               ; --                                ; 0.08 mW (0.05 mW)                 ; |corelet|ofifo:output_fifo|fifo:bank[1].f                                                         ;
+;             |altsyncram:mem_rtl_0               ; 0.64 mW (0.00 mW)                    ; 0.62 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|ofifo:output_fifo|fifo:bank[1].f|altsyncram:mem_rtl_0                                    ;
+;                 |altsyncram_ugc1:auto_generated ; 0.64 mW (0.64 mW)                    ; 0.62 mW (0.62 mW)               ; --                                ; 0.02 mW (0.02 mW)                 ; |corelet|ofifo:output_fifo|fifo:bank[1].f|altsyncram:mem_rtl_0|altsyncram_ugc1:auto_generated     ;
+;         |fifo:bank[2].f                         ; 0.93 mW (0.30 mW)                    ; 0.86 mW (0.25 mW)               ; --                                ; 0.07 mW (0.05 mW)                 ; |corelet|ofifo:output_fifo|fifo:bank[2].f                                                         ;
+;             |altsyncram:mem_rtl_0               ; 0.64 mW (0.00 mW)                    ; 0.62 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|ofifo:output_fifo|fifo:bank[2].f|altsyncram:mem_rtl_0                                    ;
+;                 |altsyncram_ugc1:auto_generated ; 0.64 mW (0.64 mW)                    ; 0.62 mW (0.62 mW)               ; --                                ; 0.02 mW (0.02 mW)                 ; |corelet|ofifo:output_fifo|fifo:bank[2].f|altsyncram:mem_rtl_0|altsyncram_ugc1:auto_generated     ;
+;         |fifo:bank[3].f                         ; 0.93 mW (0.28 mW)                    ; 0.86 mW (0.24 mW)               ; --                                ; 0.07 mW (0.05 mW)                 ; |corelet|ofifo:output_fifo|fifo:bank[3].f                                                         ;
+;             |altsyncram:mem_rtl_0               ; 0.64 mW (0.00 mW)                    ; 0.62 mW (0.00 mW)               ; --                                ; 0.03 mW (0.00 mW)                 ; |corelet|ofifo:output_fifo|fifo:bank[3].f|altsyncram:mem_rtl_0                                    ;
+;                 |altsyncram_ugc1:auto_generated ; 0.64 mW (0.64 mW)                    ; 0.62 mW (0.62 mW)               ; --                                ; 0.03 mW (0.03 mW)                 ; |corelet|ofifo:output_fifo|fifo:bank[3].f|altsyncram:mem_rtl_0|altsyncram_ugc1:auto_generated     ;
+;         |fifo:bank[4].f                         ; 0.91 mW (0.27 mW)                    ; 0.84 mW (0.23 mW)               ; --                                ; 0.07 mW (0.05 mW)                 ; |corelet|ofifo:output_fifo|fifo:bank[4].f                                                         ;
+;             |altsyncram:mem_rtl_0               ; 0.64 mW (0.00 mW)                    ; 0.62 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|ofifo:output_fifo|fifo:bank[4].f|altsyncram:mem_rtl_0                                    ;
+;                 |altsyncram_ugc1:auto_generated ; 0.64 mW (0.64 mW)                    ; 0.62 mW (0.62 mW)               ; --                                ; 0.02 mW (0.02 mW)                 ; |corelet|ofifo:output_fifo|fifo:bank[4].f|altsyncram:mem_rtl_0|altsyncram_ugc1:auto_generated     ;
+;         |fifo:bank[5].f                         ; 0.94 mW (0.30 mW)                    ; 0.85 mW (0.24 mW)               ; --                                ; 0.09 mW (0.06 mW)                 ; |corelet|ofifo:output_fifo|fifo:bank[5].f                                                         ;
+;             |altsyncram:mem_rtl_0               ; 0.65 mW (0.00 mW)                    ; 0.62 mW (0.00 mW)               ; --                                ; 0.03 mW (0.00 mW)                 ; |corelet|ofifo:output_fifo|fifo:bank[5].f|altsyncram:mem_rtl_0                                    ;
+;                 |altsyncram_ugc1:auto_generated ; 0.65 mW (0.65 mW)                    ; 0.62 mW (0.62 mW)               ; --                                ; 0.03 mW (0.03 mW)                 ; |corelet|ofifo:output_fifo|fifo:bank[5].f|altsyncram:mem_rtl_0|altsyncram_ugc1:auto_generated     ;
+;         |fifo:bank[6].f                         ; 0.94 mW (0.31 mW)                    ; 0.87 mW (0.25 mW)               ; --                                ; 0.08 mW (0.06 mW)                 ; |corelet|ofifo:output_fifo|fifo:bank[6].f                                                         ;
+;             |altsyncram:mem_rtl_0               ; 0.64 mW (0.00 mW)                    ; 0.62 mW (0.00 mW)               ; --                                ; 0.02 mW (0.00 mW)                 ; |corelet|ofifo:output_fifo|fifo:bank[6].f|altsyncram:mem_rtl_0                                    ;
+;                 |altsyncram_ugc1:auto_generated ; 0.64 mW (0.64 mW)                    ; 0.62 mW (0.62 mW)               ; --                                ; 0.02 mW (0.02 mW)                 ; |corelet|ofifo:output_fifo|fifo:bank[6].f|altsyncram:mem_rtl_0|altsyncram_ugc1:auto_generated     ;
+;         |fifo:bank[7].f                         ; 0.94 mW (0.29 mW)                    ; 0.85 mW (0.24 mW)               ; --                                ; 0.08 mW (0.06 mW)                 ; |corelet|ofifo:output_fifo|fifo:bank[7].f                                                         ;
+;             |altsyncram:mem_rtl_0               ; 0.64 mW (0.00 mW)                    ; 0.62 mW (0.00 mW)               ; --                                ; 0.03 mW (0.00 mW)                 ; |corelet|ofifo:output_fifo|fifo:bank[7].f|altsyncram:mem_rtl_0                                    ;
+;                 |altsyncram_ugc1:auto_generated ; 0.64 mW (0.64 mW)                    ; 0.62 mW (0.62 mW)               ; --                                ; 0.03 mW (0.03 mW)                 ; |corelet|ofifo:output_fifo|fifo:bank[7].f|altsyncram:mem_rtl_0|altsyncram_ugc1:auto_generated     ;
+;     |sfu:processor                              ; 4.95 mW (4.95 mW)                    ; 2.21 mW (2.21 mW)               ; --                                ; 2.74 mW (2.74 mW)                 ; |corelet|sfu:processor                                                                            ;
++-------------------------------------------------+--------------------------------------+---------------------------------+-----------------------------------+-----------------------------------+---------------------------------------------------------------------------------------------------+
+(1) Value in parentheses is the power consumed at that level of hierarchy. Value not in parentheses is the power consumed at that level of hierarchy plus the power consumed by all levels of hierarchy below it.
+
+(2) The "Block Thermal Static Power" for all levels of hierarchy except the top-level hierarchy is part of the "Core Static Thermal Power Dissipation" value found on the PowerPlay Power Analyzer-->Summary report panel. The "Core Static Thermal Power Dissipation" also contains the thermal static power dissipated by the routing.
+
+
++--------------------------------------------------------------------+
+; Core Dynamic Thermal Power Dissipation by Clock Domain             ;
++-----------------+-----------------------+--------------------------+
+; Clock Domain    ; Clock Frequency (MHz) ; Total Core Dynamic Power ;
++-----------------+-----------------------+--------------------------+
+; clk             ; 50.00                 ; 67.02                    ;
+; No clock domain ; 0.00                  ; 0.25                     ;
++-----------------+-----------------------+--------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------+
+; Current Drawn from Voltage Supplies Summary                                                                                        ;
++----------------+-------------------------+---------------------------+--------------------------+----------------------------------+
+; Voltage Supply ; Total Current Drawn (1) ; Dynamic Current Drawn (1) ; Static Current Drawn (1) ; Minimum Power Supply Current (2) ;
++----------------+-------------------------+---------------------------+--------------------------+----------------------------------+
+; VCCINT         ; 194.41 mA               ; 61.36 mA                  ; 133.06 mA                ; 194.41 mA                        ;
+; VCCIO          ; 12.89 mA                ; 8.18 mA                   ; 4.71 mA                  ; 12.89 mA                         ;
+; VCCA           ; 33.83 mA                ; 0.00 mA                   ; 33.83 mA                 ; 33.83 mA                         ;
+; VCCD_PLL       ; 5.42 mA                 ; 0.00 mA                   ; 5.42 mA                  ; 5.42 mA                          ;
+; VCC_CLKIN      ; 0.00 mA                 ; 0.00 mA                   ; 0.00 mA                  ; 0.00 mA                          ;
+; VCCA_GXB       ; 0.00 mA                 ; 0.00 mA                   ; 0.00 mA                  ; 0.00 mA                          ;
+; VCCH_GXB       ; 0.00 mA                 ; 0.00 mA                   ; 0.00 mA                  ; 0.00 mA                          ;
+; VCCL_GXB       ; 0.00 mA                 ; 0.00 mA                   ; 0.00 mA                  ; 0.00 mA                          ;
++----------------+-------------------------+---------------------------+--------------------------+----------------------------------+
+(1) Currents reported in columns "Total Current Drawn", "Dynamic Current Drawn", and "Static Current Drawn" are sufficient for user operation of the device.  
+(2) Currents reported in column "Minimum Power Supply Current" are sufficient for power-up, configuration, and user operation of the device.
+
+
++-----------------------------------------------------------------------------------------------+
+; VCCIO Supply Current Drawn by I/O Bank                                                        ;
++----------+---------------+---------------------+-----------------------+----------------------+
+; I/O Bank ; VCCIO Voltage ; Total Current Drawn ; Dynamic Current Drawn ; Static Current Drawn ;
++----------+---------------+---------------------+-----------------------+----------------------+
+; QL1      ; --            ; --                  ; --                    ; --                   ;
+; QL0      ; --            ; --                  ; --                    ; --                   ;
+; 3        ; 2.5V          ; 1.76 mA             ; 1.03 mA               ; 0.73 mA              ;
+; 3B       ; --            ; --                  ; --                    ; --                   ;
+; 3A       ; --            ; --                  ; --                    ; --                   ;
+; 4        ; 2.5V          ; 3.53 mA             ; 2.78 mA               ; 0.75 mA              ;
+; 5        ; 2.5V          ; 2.39 mA             ; 1.71 mA               ; 0.69 mA              ;
+; 6        ; 2.5V          ; 1.95 mA             ; 1.26 mA               ; 0.69 mA              ;
+; 7        ; 2.5V          ; 1.96 mA             ; 1.22 mA               ; 0.74 mA              ;
+; 8A       ; --            ; --                  ; --                    ; --                   ;
+; 8        ; 2.5V          ; 0.86 mA             ; 0.19 mA               ; 0.67 mA              ;
+; 8B       ; --            ; --                  ; --                    ; --                   ;
+; 9        ; 2.5V          ; 0.45 mA             ; 0.00 mA               ; 0.45 mA              ;
++----------+---------------+---------------------+-----------------------+----------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------+
+; VCCIO Supply Current Drawn by Voltage                                                                                             ;
++---------------+-------------------------+---------------------------+--------------------------+----------------------------------+
+; VCCIO Voltage ; Total Current Drawn (1) ; Dynamic Current Drawn (1) ; Static Current Drawn (1) ; Minimum Power Supply Current (2) ;
++---------------+-------------------------+---------------------------+--------------------------+----------------------------------+
+; 2.5V          ; 12.89 mA                ; 8.18 mA                   ; 4.71 mA                  ; 12.89 mA                         ;
++---------------+-------------------------+---------------------------+--------------------------+----------------------------------+
+(1) Currents reported in columns "Total Current Drawn", "Dynamic Current Drawn", and "Static Current Drawn" are sufficient for user operation of the device.  
+(2) Currents reported in column "Minimum Power Supply Current" are sufficient for power-up, configuration, and user operation of the device.
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Confidence Metric Details                                                                                                                            ;
++----------------------------------------------------------------------------------------+---------------+-------------+---------------+---------------+
+; Data Source                                                                            ; Total         ; Pin         ; Registered    ; Combinational ;
++----------------------------------------------------------------------------------------+---------------+-------------+---------------+---------------+
+; Simulation (from file)                                                                 ;               ;             ;               ;               ;
+;     -- Number of signals with Toggle Rate from Simulation                              ; 0 (0.0%)      ; 0 (0.0%)    ; 0 (0.0%)      ; 0 (0.0%)      ;
+;     -- Number of signals with Static Probability from Simulation                       ; 0 (0.0%)      ; 0 (0.0%)    ; 0 (0.0%)      ; 0 (0.0%)      ;
+;                                                                                        ;               ;             ;               ;               ;
+; Node, entity or clock assignment                                                       ;               ;             ;               ;               ;
+;     -- Number of signals with Toggle Rate from Node, entity or clock assignment        ; 2 (0.0%)      ; 2 (0.5%)    ; 0 (0.0%)      ; 0 (0.0%)      ;
+;     -- Number of signals with Static Probability from Node, entity or clock assignment ; 1 (0.0%)      ; 1 (0.2%)    ; 0 (0.0%)      ; 0 (0.0%)      ;
+;                                                                                        ;               ;             ;               ;               ;
+; Vectorless estimation                                                                  ;               ;             ;               ;               ;
+;     -- Number of signals with Toggle Rate from Vectorless estimation                   ; 10623 (97.8%) ; 197 (45.2%) ; 2252 (100.0%) ; 8174 (100.0%) ;
+;     -- Number of signals with Zero toggle rate, from Vectorless estimation             ; 4 (0.0%)      ; 2 (0.5%)    ; 0 (0.0%)      ; 2 (0.0%)      ;
+;     -- Number of signals with Static Probability from Vectorless estimation            ; 10623 (97.8%) ; 197 (45.2%) ; 2252 (100.0%) ; 8174 (100.0%) ;
+;                                                                                        ;               ;             ;               ;               ;
+; Default assignment                                                                     ;               ;             ;               ;               ;
+;     -- Number of signals with Toggle Rate from Default assignment                      ; 234 (2.2%)    ; 234 (53.7%) ; 0 (0.0%)      ; 0 (0.0%)      ;
+;     -- Number of signals with Static Probability from Default assignment               ; 238 (2.2%)    ; 238 (54.6%) ; 0 (0.0%)      ; 0 (0.0%)      ;
+;                                                                                        ;               ;             ;               ;               ;
+; Assumed 0                                                                              ;               ;             ;               ;               ;
+;     -- Number of signals with Toggle Rate assumed 0                                    ; 3 (0.0%)      ; 3 (0.7%)    ; 0 (0.0%)      ; 0 (0.0%)      ;
++----------------------------------------------------------------------------------------+---------------+-------------+---------------+---------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------+
+; Signal Activities                                                                                                                           ;
++--------+------+---------------------------------------------+-------------------------+--------------------+--------------------------------+
+; Signal ; Type ; Toggle Rate (millions of transitions / sec) ; Toggle Rate Data Source ; Static Probability ; Static Probability Data Source ;
++--------+------+---------------------------------------------+-------------------------+--------------------+--------------------------------+
+(1) The "Signal Activity" Table has been hidden. To show this table, please select the "Write signal activities to report file" option under "PowerPlay Power Analyzer Settings".
+
+
++-------------------------+
+; Power Analyzer Messages ;
++-------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Power Analyzer
+    Info: Version 19.1.0 Build 670 09/22/2019 SJ Lite Edition
+    Info: Copyright (C) 2019  Intel Corporation. All rights reserved.
+    Info: Your use of Intel Corporation's design tools, logic functions 
+    Info: and other software and tools, and any partner logic 
+    Info: functions, and any output files from any of the foregoing 
+    Info: (including device programming or simulation files), and any 
+    Info: associated documentation or information are expressly subject 
+    Info: to the terms and conditions of the Intel Program License 
+    Info: Subscription Agreement, the Intel Quartus Prime License Agreement,
+    Info: the Intel FPGA IP License Agreement, or other applicable license
+    Info: agreement, including, without limitation, that your use is for
+    Info: the sole purpose of programming logic devices manufactured by
+    Info: Intel and sold by Intel or its authorized distributors.  Please
+    Info: refer to the applicable agreement for further details, at
+    Info: https://fpgasoftware.intel.com/eula.
+    Info: Processing started: Mon Nov 30 18:13:26 2026
+Info: Command: quartus_pow corelet
+Info (21076): High junction temperature operating condition is not set. Assuming a default value of '100'.
+Info (21076): Low junction temperature operating condition is not set. Assuming a default value of '-40'.
+Info (332104): Reading SDC File: 'corelet.sdc'
+Info (332151): Clock uncertainty is not calculated until you update the timing netlist.
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Info (223000): Starting Vectorless Power Activity Estimation
+Info (223001): Completed Vectorless Power Activity Estimation
+Info (218000): Using Advanced I/O Power to simulate I/O buffers with the specified board trace model
+Warning (215044): No board thermal model was selected.  Analyzing without board thermal modeling.
+Info (334003): Started post-fitting delay annotation
+Info (334004): Delay annotation completed successfully
+Info (215049): Average toggle rate for this design is 5.999 millions of transitions / sec
+Info (215031): Total thermal power estimate for the design is 357.20 mW
+Info: Quartus Prime Power Analyzer was successful. 0 errors, 1 warning
+    Info: Peak virtual memory: 1426 megabytes
+    Info: Processing ended: Mon Nov 30 18:13:52 2026
+    Info: Elapsed time: 00:00:26
+    Info: Total CPU time (on all processors): 00:00:26
+
+

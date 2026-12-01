@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+data/cifar*/
+build/
+*.vcd
+quartus/db/
+quartus/incremental_db/
+quartus/output_files/
+docs/draft_*.pdf
+docs/progress_report_draft.pdf
+results/model_preview/

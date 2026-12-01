@@ -1,0 +1,2 @@
+RESULT errors=0 comparisons=128 cycles=55888 passes=288 weight_loads=288 xmem_writes=6912
+/workspace/ece284/project/tb/core_tb.v:54: $finish called at 559126000 (1ps)

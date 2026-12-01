@@ -1,0 +1,7 @@
+{
+  "seed": 284,
+  "integer_golden": "NumPy int64 convolution",
+  "video_weights": "trained features[27]",
+  "model_vectors_sha256": "25b85d4e418cb3cb074ff684158189c27cc6a8888028d67e6c9c7e62e6755e08",
+  "checkpoint_sha256": "a42781f29c8db92715550c89fb216e455d2eb03abf760127f1c6b5a8dd196159"
+}

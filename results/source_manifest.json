@@ -1,0 +1,14 @@
+{
+  "../hw7/reference/course/project/core_tb.v": {
+    "sha256": "7bcfcba27477c9af0951851f964bc7d7cc68d40d8b440ce418601cb567229bf0",
+    "bytes": 7852
+  },
+  "../hw6/models/quant_layer.py": {
+    "sha256": "04e7b2aa7a9c1bc1a2bc8ec6f6c9a54d66f6709171178ef69d0f478ff46faf0d",
+    "bytes": 4632
+  },
+  "../hw6/result/vgg16_qat_4bit.pth": {
+    "sha256": "13562372d4021f6ba4c4e7ea253e92fe8e9150a38b958741fe1e1203c733aca3",
+    "bytes": 117810401
+  }
+}
