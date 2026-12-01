@@ -5,7 +5,7 @@ processing and input/output channel tiling. This is an independent project.
 
 ## Submission files
 
-Private submission repository: https://github.com/xmz111/ece284-final-project
+Submission repository: https://github.com/xmz111/ece284-final-project
 
 The final report, poster, progress report and presentation notes are in `docs/`.
 JSON results and the original run logs are in `results/`. The official
@@ -247,8 +247,9 @@ corelet estimate. Original reports accompany the extracted metrics.
 - Official video batch: Canvas file 19641528, November 23 update. Its original
   README specifies [8,16,16], channel-first ordering and unsigned 8-bit values.
 
-Keep the submission repository private and grant access to `supermingu`,
-`Echo-Jiahui-Cheng` and `devansh-gupta19`.
+The repository is public and can be read without signing in. Collaborator
+invitations were also sent to `supermingu`, `Echo-Jiahui-Cheng` and
+`devansh-gupta19`.
 
 ## Regenerating the documents
 

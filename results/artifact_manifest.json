@@ -8,8 +8,8 @@
     "sha256": "a1e17b6d5d91781b9f85566b5dfaff43c04a8fdb8560bc7b45a30c1dbba77456"
   },
   "README.md": {
-    "bytes": 13894,
-    "sha256": "04b6dd90e62a2d798b3bb8355b3f903e6f6af00d4277eca2652d9a96ca51892e"
+    "bytes": 13931,
+    "sha256": "3ee882183d6a6b6aa958da8f45e6243504228a676361a53fbe46ff889fccdd26"
   },
   "checkpoints/vgg16_8x8_4bit.pth": {
     "bytes": 71048172,
@@ -256,8 +256,8 @@
     "sha256": "50f21395d3151aefc00cda0c40fae184497fc211fc4721dee3e951f4e35c486d"
   },
   "results/github_submission.json": {
-    "bytes": 500,
-    "sha256": "e4c81a582997241c2004d3b0a9c3b1fd9cf7b727dfceb91cc1b742002fd69614"
+    "bytes": 574,
+    "sha256": "8d4e594a574749c90c4f57732ba711c23bd00ddf51134194eb6a08d21d8bf1cc"
   },
   "results/host_delta.json": {
     "bytes": 422,
@@ -452,8 +452,8 @@
     "sha256": "f53b2db443c09f05a0e98225b5a84712197f672b22a2b0d00acd95542a9591ac"
   },
   "results/submission_checks.json": {
-    "bytes": 1294,
-    "sha256": "48003d8bda3dc9582cd585c54ab481a94c4e077ad25b3b04bebc8ef976918d13"
+    "bytes": 1319,
+    "sha256": "f97c9819f7b8fb2e34d288e784f16c502beb7a093d8449b3400a95a66a7108aa"
   },
   "results/template_controller_trace.csv": {
     "bytes": 30451,
@@ -532,8 +532,8 @@
     "sha256": "84b4bf83e30d001d0de0027ce2b8d2a5ebadc5e702e0844829a024bbb8c2b185"
   },
   "scripts/check_submission.py": {
-    "bytes": 4504,
-    "sha256": "d4093a4194730f6b5bd1848311d589d37b7a5b2b560eafd32dd4c04aaddaf22e"
+    "bytes": 4579,
+    "sha256": "cd1cb8d5ebf855f2a6137b8eefc90de3cef8200fe00c7d3c1e583719197db191"
   },
   "scripts/extract_fpga.py": {
     "bytes": 2492,

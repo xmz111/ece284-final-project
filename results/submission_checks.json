@@ -19,7 +19,7 @@
   "github": {
     "repository": "xmz111/ece284-final-project",
     "url": "https://github.com/xmz111/ece284-final-project",
-    "private": true,
+    "private": false,
     "branch": "main",
     "invitations": [
       {
@@ -37,10 +37,10 @@
         "permissions": "write",
         "status": "accepted"
       }
-    ]
+    ],
+    "read_access": "public; no sign-in or invitation acceptance required"
   },
   "external_pending": [
-    "Course staff must accept GitHub invitations",
     "Record and email the 3.5-minute video link and poster PDF by December 3, 12:20 PM (UCSD class time)",
     "Canvas submission"
   ]

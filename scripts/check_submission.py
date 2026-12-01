@@ -60,6 +60,11 @@ for name,count in [('final_report.pdf',5),('poster.pdf',1)]:
 assert (root/'docs/progress_report.pdf').is_file()
 assert (root/'docs/presentation_notes.txt').is_file()
 
+github=read('results/github_submission.json')
+pending=['Record and email the 3.5-minute video link and poster PDF by December 3, 12:20 PM (UCSD class time)','Canvas submission']
+if github['private']:
+    pending.insert(0,'Course staff must accept GitHub invitations')
+
 summary={
     'test_accuracy':model['test_accuracy'],
     'recovery_max_absolute_error':model['recovery_max_abs_error'],
@@ -75,8 +80,8 @@ summary={
     'video_cycle_reduction_percent':100*(1-video[1]['cycles']/video[0]['cycles']),
     'report_pages':5,
     'simulators':['Icarus Verilog 12.0 (local)','Icarus Verilog 10.2 (UCSD)'],
-    'github':read('results/github_submission.json'),
-    'external_pending':['Course staff must accept GitHub invitations','Record and email the 3.5-minute video link and poster PDF by December 3, 12:20 PM (UCSD class time)','Canvas submission']
+    'github':github,
+    'external_pending':pending
 }
 (root/'results/submission_checks.json').write_text(json.dumps(summary,indent=2)+'\n')
 print(json.dumps(summary,indent=2))

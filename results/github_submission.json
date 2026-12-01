@@ -1,7 +1,7 @@
 {
   "repository": "xmz111/ece284-final-project",
   "url": "https://github.com/xmz111/ece284-final-project",
-  "private": true,
+  "private": false,
   "branch": "main",
   "invitations": [
     {
@@ -19,5 +19,6 @@
       "permissions": "write",
       "status": "accepted"
     }
-  ]
+  ],
+  "read_access": "public; no sign-in or invitation acceptance required"
 }
