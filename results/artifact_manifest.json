@@ -8,8 +8,8 @@
     "sha256": "a1e17b6d5d91781b9f85566b5dfaff43c04a8fdb8560bc7b45a30c1dbba77456"
   },
   "README.md": {
-    "bytes": 17476,
-    "sha256": "54b287f48d1b0d973c7c4a61eaa842b929d9c896bc924ce28d47c448d522c2bc"
+    "bytes": 17721,
+    "sha256": "67b672496d158d5d189e5176ba3bc240a328c9d226d1f0354d7d267c2ee78cb8"
   },
   "checkpoints/vgg16_8x8_4bit.pth": {
     "bytes": 71048172,
@@ -132,20 +132,16 @@
     "sha256": "c4671d6bb771d49f493049eb3d3f8f21c2bf94cfee7e957fa86a771a5c6b318b"
   },
   "docs/final_report.pdf": {
-    "bytes": 262885,
-    "sha256": "c39ffd0aa2de79381ac7d3e81c26891b918a496e1040b2fcf93af18278ecf7e1"
+    "bytes": 262935,
+    "sha256": "3ad7bc719696cc984a2d6869e1256921023bedec68840efa70bde7976285cc77"
   },
   "docs/poster.pdf": {
     "bytes": 97296,
     "sha256": "e8eafc3f04ea87c0c9e01d0133f6fa77b4714cdca6f64f5e6739880ee2afa7cb"
   },
   "docs/presentation_notes.txt": {
-    "bytes": 5534,
-    "sha256": "19c96d5f38f6641b16ec2b5da26cad9d33702744cd9c3d547930ca4c8eb1c27a"
-  },
-  "docs/presentation_submission_email.txt": {
-    "bytes": 335,
-    "sha256": "53f6cb4dc7b4109046d749c62eded27739aaabc46dd3dc927d334d698728efd9"
+    "bytes": 5587,
+    "sha256": "2db1c141e890b2eb7772e0f8bc0f0eec6fd3067cdb0aa42e44814f361e2900db"
   },
   "docs/progress_report.pdf": {
     "bytes": 75880,
@@ -154,10 +150,6 @@
   "docs/progress_report_link.txt": {
     "bytes": 85,
     "sha256": "1321d1f330c60f6bbd3946337e9106d30151073ad1c140570cfba5ba5bc91bf4"
-  },
-  "docs/recording_guide.txt": {
-    "bytes": 2296,
-    "sha256": "bff5bafeb6ffe92da81063b326c901a23a4ad05f6230d57fff68f45c0c4c7dc2"
   },
   "quartus/corelet.qpf": {
     "bytes": 54,
@@ -174,6 +166,10 @@
   "reference/core_tb_template.v": {
     "bytes": 7852,
     "sha256": "7bcfcba27477c9af0951851f964bc7d7cc68d40d8b440ce418601cb567229bf0"
+  },
+  "reference/quant_layer_course.py": {
+    "bytes": 4632,
+    "sha256": "04e7b2aa7a9c1bc1a2bc8ec6f6c9a54d66f6709171178ef69d0f478ff46faf0d"
   },
   "requirements-docs.txt": {
     "bytes": 42,
@@ -285,11 +281,11 @@
   },
   "results/model_recheck.json": {
     "bytes": 3065,
-    "sha256": "9e8ece7303ee16e473d40834cb798a1f6ac5034e63ad151561f8fbdb3bff1dcf"
+    "sha256": "3991874f1e520083302bf5c8c8df0603b6010493f0a4223440955c517f46d185"
   },
   "results/model_recheck.log": {
     "bytes": 3964,
-    "sha256": "abff4ca1eed491ed51ab87a27bdfbf191f54d96f0b9f4a1550972e625cdff9c7"
+    "sha256": "8584e77fb54cb8dfa944f078fb9d6651f653e0c2693cc2036d565b88ecd64b8f"
   },
   "results/power.log": {
     "bytes": 2631,
@@ -540,8 +536,8 @@
     "sha256": "84b4bf83e30d001d0de0027ce2b8d2a5ebadc5e702e0844829a024bbb8c2b185"
   },
   "scripts/check_submission.py": {
-    "bytes": 4908,
-    "sha256": "c60a2b2acd8d4fd1485e6c98e8767fec8753810d447d38b8fb74ec5bd936bf10"
+    "bytes": 4902,
+    "sha256": "41454f5b235809601aced8e408b88b271141879309914eb7dc1bae51cb7de946"
   },
   "scripts/extract_fpga.py": {
     "bytes": 2492,
@@ -556,12 +552,12 @@
     "sha256": "075aecfdede05277062e3ea2c39b7666c887b251a2cb987d225d70cf139495f9"
   },
   "scripts/make_presentation_notes.py": {
-    "bytes": 6061,
-    "sha256": "76327a7717c148ff5aa1ad8f68f919e6bea959c5ae731476289766d7b95e3e57"
+    "bytes": 6114,
+    "sha256": "636e2804eb86146c49fdd7c72972a3ec3d14836fb332a53060e1b14d4d05299c"
   },
   "scripts/make_report.py": {
-    "bytes": 19925,
-    "sha256": "ba52054641ea934a8e9f8fbac1a980be93671e8754dacf8d98b2d6111276ccb4"
+    "bytes": 20006,
+    "sha256": "c50a24ef3818ba0de1d828d8a7037a0b584546bc0f287f2071002a52696f8d77"
   },
   "scripts/package_submission.py": {
     "bytes": 1777,
@@ -596,16 +592,16 @@
     "sha256": "8375c952d396a9d6ec80a7952367f733ab0dc3ff7c36c6f213149d7a115923b6"
   },
   "software/model.py": {
-    "bytes": 2901,
-    "sha256": "71a409557bee0ebf527ed838492d600ca5a4c17e5a757b0b8f772a3b2eb6181d"
+    "bytes": 2903,
+    "sha256": "8b9e59b7dba0908a8b02fb66fa065500f4fb8da40526fb9372ed035ea59fc4ec"
   },
   "software/quant_layer.py": {
-    "bytes": 4632,
-    "sha256": "04e7b2aa7a9c1bc1a2bc8ec6f6c9a54d66f6709171178ef69d0f478ff46faf0d"
+    "bytes": 4594,
+    "sha256": "567aaf5f37d1079578fd15db781e562690a6b34ef1dd7fc1289620151ce1fc6e"
   },
   "software/train_qat.py": {
-    "bytes": 6561,
-    "sha256": "260cd5681475b98254f573b52dca43e1ae4dfc98885ec4ba5367557beb89da3e"
+    "bytes": 6600,
+    "sha256": "3632c6f352142169df3a9b81cd5da89ddcd2930e7be9a65bfed24b475427492d"
   },
   "tb/adaptive_video_tb.v": {
     "bytes": 3085,
