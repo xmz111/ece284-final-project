@@ -300,6 +300,8 @@ invitations were also sent to `supermingu`, `Echo-Jiahui-Cheng` and
 Install `requirements-docs.txt` in a separate Python environment if needed.
 Run `python3 scripts/make_figures.py`, `python3 scripts/make_report.py` and
 `python3 scripts/make_presentation_notes.py` after producing the JSON results.
-The report and poster use Liberation fonts from the system font directory.
+For poster-only changes, run `python3 scripts/make_poster.py`.
+The report uses Liberation fonts; the poster uses FreeSerif and FreeSans from
+the system font directory. Its diagrams and tables are drawn directly in the PDF.
 The filled official Progress Report is exported from the native Google Docs
 copy linked in `docs/progress_report_link.txt`.

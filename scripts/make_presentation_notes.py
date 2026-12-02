@@ -11,7 +11,7 @@ On the left, the sixteen-by-sixteen weight plane becomes four tiles. For each ou
 
 I checked three trained VGG layers, including one with two hundred fifty-six input channels and another with five hundred twelve output channels. Every integer output matched. The table shows the cost of keeping the array small: more passes and more SRAM traffic.
 
-For video, in the middle column, the reference frame takes two unsigned nibble passes. The SFU combines them into Y-zero. Each later frame takes one signed delta pass and adds the stored Y-zero. The weights stay in the PEs across these passes.
+For video, on the right, the reference frame takes two unsigned nibble passes. The SFU combines them into Y-zero. Each later frame takes one signed delta pass and adds the stored Y-zero. The weights stay in the PEs across these passes.
 
 All supplied deltas fit in four bits. That gives five passes instead of eight, exact outputs, and 36.49 percent fewer simulated cycles. The conventional baseline also reuses weights. Both cycle counts include memory movement and reconstruction.
 

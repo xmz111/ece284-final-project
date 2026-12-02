@@ -11,10 +11,10 @@ Use docs/presentation_notes.txt for the talk. Do not read the "Possible question
 section into the recording; those are preparation notes.
 
 Rehearsal outline (adjust to the timing of your own voice):
-0:00–1:00  Left column: tiling, when to apply ReLU, and the three trained layers.
-1:00–1:45  Middle column: reference nibbles, signed deltas, weight reuse and cycles.
-1:45–2:45  Right lower column: clipping errors, whole-frame fallback and its cost.
-2:45–3:30  Right upper column: accuracy, recovery, slow-corner frequency and estimated power.
+0:00–1:00  Upper left: tiling, when to apply ReLU, and the three trained layers.
+1:00–1:45  Upper right: reference nibbles, signed deltas, weight reuse and cycles.
+1:45–2:45  Lower right: clipping errors, whole-frame fallback and its cost.
+2:45–3:30  Lower-left verification and bottom results: accuracy, recovery, frequency and estimated power.
 
 Rehearse aloud with a timer. The word count alone does not establish duration.
 Aim to finish within 3:30. Keep the relevant poster column readable by zooming

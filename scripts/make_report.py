@@ -8,7 +8,6 @@ from reportlab.lib.styles import getSampleStyleSheet,ParagraphStyle
 from reportlab.lib.enums import TA_CENTER
 from reportlab.lib.pagesizes import letter
 from reportlab.platypus import SimpleDocTemplate,Paragraph,Spacer,Table,TableStyle,Image,PageBreak
-from reportlab.pdfgen import canvas
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 fontroot=Path('/usr/share/fonts/truetype/liberation')
@@ -262,79 +261,6 @@ def footer(c,doc):
 doc=SimpleDocTemplate(str(docs/('draft_report.pdf' if draft else 'final_report.pdf')),pagesize=letter,author='Zanyi Wang',title='ECE284 Final Project Report',rightMargin=52,leftMargin=52,topMargin=42,bottomMargin=54)
 doc.build(story,onFirstPage=footer,onLaterPages=footer)
 
-# A1 landscape poster.
-W,H=2383.94,1683.78
-c=canvas.Canvas(str(docs/('draft_poster.pdf' if draft else 'poster.pdf')),pagesize=(W,H))
-c.setTitle('ECE284 — VGG16 and differential video on an 8x8 systolic core')
-c.setAuthor('Zanyi Wang')
-c.setFillColor(navy);c.rect(0,H-250,W,250,fill=1,stroke=0)
-c.setFillColor(colors.white);c.setFont('Helvetica-Bold',59)
-c.drawString(65,H-100,'One 8 × 8 Array: VGG16, Channel Tiling and Video Deltas')
-c.setFont('Helvetica',27);c.drawString(68,H-160,'Zanyi Wang  |  ECE284 FA26  |  '+('DRAFT — training in progress' if draft else 'Independent project'))
-c.setFont('Helvetica',25);c.drawString(68,H-211,'64 PEs · Three trained VGG layers verified · 8 to 5 passes on the supplied video batch')
-colw=700;lefts=[65,840,1615];top=H-310
-def poster_heading(text,x,y):
-    c.setFillColor(teal);c.setFont('Helvetica-Bold',31);c.drawString(x,y,text);return y-30
-def poster_text(text,x,y,width=colw,size=23):
-    style=ParagraphStyle('poster',fontName='Helvetica',fontSize=size,leading=size*1.35,textColor=navy)
-    q=Paragraph(text,style);_,height=q.wrap(width,1500);q.drawOn(c,x,y-height);return y-height-22
-def poster_image(name,x,y,width):
-    from PIL import Image as PILImage
-    path=docs/'figures'/name
-    with PILImage.open(path) as im:h=width*im.height/im.width
-    c.drawImage(str(path),x,y-h,width=width,height=h,mask='auto');return y-h-22
-def poster_table(rows,x,y):
-    style=ParagraphStyle('poster_table',fontName='Helvetica',fontSize=22,leading=27,textColor=navy)
-    grid=Table([[Paragraph(str(v),style) for v in row] for row in rows],colWidths=[130,170,150,250])
-    grid.setStyle(TableStyle([
-        ('BACKGROUND',(0,0),(-1,0),colors.HexColor('#e8eff4')),
-        ('VALIGN',(0,0),(-1,-1),'MIDDLE'),
-        ('LEFTPADDING',(0,0),(-1,-1),10),('RIGHTPADDING',(0,0),(-1,-1),10),
-        ('TOPPADDING',(0,0),(-1,-1),8),('BOTTOMPADDING',(0,0),(-1,-1),8),
-        ('LINEBELOW',(0,0),(-1,-1),.6,colors.HexColor('#cccccc'))]))
-    _,height=grid.wrap(colw,1000);grid.drawOn(c,x,y-height);return y-height-22
-y=poster_heading('Fixed hardware, larger layers',lefts[0],top)
-y=poster_text('Input and output channels are split into groups of eight. Kernel and input-tile contributions accumulate in SRAM; ReLU runs once, after the final contribution.',lefts[0],y)
-y=poster_image('tiling.png',lefts[0],y,colw)
-layer_rows=[['Layer','Channels','Passes','Cycles']]
-for index,channels in [(27,'8→8'),(24,'256→8'),(30,'8→512')]:
-    result=next(r for r in sim if r['case']==f'vgg_layer{index}')
-    layer_rows.append([f'VGG {index}',channels,result['passes'],f"{result['cycles']:,}"])
-y=poster_table(layer_rows,lefts[0],y)
-y=poster_text('<b>Zero integer errors on all three trained layers.</b> '
-              'The same 64 PEs cover larger layers, at the cost of more passes and SRAM traffic.',lefts[0],y,size=22)
-y=poster_heading('Architecture',lefts[0],y-12)
-y=poster_image('architecture.png',lefts[0],y,colw)
-y=poster_text('L0 skews rows. OFIFO aligns columns. The SFU accumulates, applies ReLU, combines nibbles and adds stored Y0. Signed 24-bit psums avoid 8-bit-input overflow.',lefts[0],y,size=22)
-assert y>85, 'Poster left column overlaps the footer'
-y=poster_heading('Four frames in fewer passes',lefts[1],top)
-y=poster_text('X0 uses two unsigned nibble passes:<br/><b>Y0 = W·X0_low + 16(W·X0_high)</b><br/><br/>Each later frame uses one signed delta pass:<br/><b>Yi = Y0 + W·clip(Xi − X0, −8, 7)</b>',lefts[1],y)
-y=poster_image('video_cycles.png',lefts[1],y,colw)
-y=poster_text(f'<b>{reduction:.2f}% fewer simulated cycles</b><br/>8 → 5 passes per kernel plane; 72 → 45 for the complete 3×3 convolution. Both methods load each of the nine weight planes once.',lefts[1],y)
-y=poster_text('Official batch: [8,16,16], unsigned 8-bit.<br/>All deltas are in [−7,7].<br/><b>Every frame: max error = 0, MSE = 0, saturation = 0%.</b>',lefts[1],y)
-y=poster_text('The host subtracts and clips 6,144 elements per four-frame batch. On larger changes, the RTL matches the clipped golden but differs from full 8-bit convolution. The fallback at right addresses this case.',lefts[1],y,size=22)
-y=poster_heading('Measured results',lefts[2],top)
-for label,value in [('Full-network test accuracy',f"{m['test_accuracy']:.2f}%"),('Slow-corner Fmax',f'{fmax:.2f} MHz'),('Estimated total power',f'{power:.2f} mW')]:
-    c.setFillColor(colors.HexColor('#edf4f5'));c.roundRect(lefts[2],y-138,colw,132,12,fill=1,stroke=0)
-    c.setFillColor(navy);c.setFont('Helvetica',22);c.drawString(lefts[2]+23,y-40,label)
-    c.setFont('Helvetica-Bold',43);c.drawString(lefts[2]+23,y-103,value);y-=161
-y=poster_text('Quartus 19.1 · EP4CGX150DF31I7AD<br/>50 MHz operating constraint · 20% input activity<br/>Post-fit estimates for corelet; SRAM and host excluded.',lefts[2],y,size=21)
-y=poster_heading('Verification',lefts[2],y-8)
-y=poster_text(f'• Zero integer mismatches in trained-layer, tiled-layer and video tests.<br/>• {primitive["mac_cases"]:,} exhaustive MAC cases plus FIFO boundary tests.<br/>• Float32 recovery error: {m["recovery_max_abs_error"]:.3g} across 16 images.<br/>• Full 10,000-image CIFAR-10 test evaluation.',lefts[2],y,size=22)
-y=poster_heading('Alpha: avoid delta clipping',lefts[2],y-8)
-y=poster_text('The host checks each frame. If any delta falls outside [−8,7], use '
-              'two unsigned nibble passes. This keeps the same pass sequence, '
-              'but one outlier makes the whole frame fall back.',lefts[2],y,size=22)
-adaptive_poster=[['Batch','Passes','Cycles','Max error']]
-for name,label in [('adaptive_official','Official'),('adaptive_stress','Stress')]:
-    r=ad_rows[name]
-    adaptive_poster.append([label,r['passes_per_kernel'],f"{r['cycles']:,}",0])
-y=poster_table(adaptive_poster,lefts[2],y)
-y=poster_text(f'Stress batch: clipping gives max errors 291 and 1014; fallback '
-              f'restores exact outputs with <b>{stress_reduction:.2f}% fewer cycles</b> '
-              'than conventional processing. If all three frames fall back, the '
-              'cycle count equals conventional processing. Host checks cost extra time.',lefts[2],y,size=21)
-assert y>85, 'Poster right column overlaps the footer'
-c.setFillColor(navy);c.rect(0,0,W,65,fill=1,stroke=0);c.setFillColor(colors.white);c.setFont('Helvetica',20)
-c.drawString(65,24,'Code, vectors, training logs and Quartus reports accompany the submission.');c.save()
-print('Created',docs/('draft_report.pdf' if draft else 'final_report.pdf'),docs/('draft_poster.pdf' if draft else 'poster.pdf'))
+from make_poster import build_poster
+poster_path=build_poster(draft)
+print('Created',docs/('draft_report.pdf' if draft else 'final_report.pdf'),poster_path)

@@ -8,8 +8,8 @@
     "sha256": "a1e17b6d5d91781b9f85566b5dfaff43c04a8fdb8560bc7b45a30c1dbba77456"
   },
   "README.md": {
-    "bytes": 17328,
-    "sha256": "8c0a8e09e10c07ccaaf1514637e55bbd0f0147dfc04d8bdadd63d4789ab0da3e"
+    "bytes": 17476,
+    "sha256": "54b287f48d1b0d973c7c4a61eaa842b929d9c896bc924ce28d47c448d522c2bc"
   },
   "checkpoints/vgg16_8x8_4bit.pth": {
     "bytes": 71048172,
@@ -136,12 +136,12 @@
     "sha256": "c39ffd0aa2de79381ac7d3e81c26891b918a496e1040b2fcf93af18278ecf7e1"
   },
   "docs/poster.pdf": {
-    "bytes": 198169,
-    "sha256": "a75fe7b541279f7343edb96e831fa5e6831c95508935465a2d3060bad2c11fe3"
+    "bytes": 97296,
+    "sha256": "e8eafc3f04ea87c0c9e01d0133f6fa77b4714cdca6f64f5e6739880ee2afa7cb"
   },
   "docs/presentation_notes.txt": {
-    "bytes": 5542,
-    "sha256": "62cad3470ceafcf5dc3caf465084e7702c5f46fadac4599002b4ed87860d1d6d"
+    "bytes": 5534,
+    "sha256": "19c96d5f38f6641b16ec2b5da26cad9d33702744cd9c3d547930ca4c8eb1c27a"
   },
   "docs/presentation_submission_email.txt": {
     "bytes": 335,
@@ -156,8 +156,8 @@
     "sha256": "1321d1f330c60f6bbd3946337e9106d30151073ad1c140570cfba5ba5bc91bf4"
   },
   "docs/recording_guide.txt": {
-    "bytes": 2294,
-    "sha256": "67245b3221eebe3b29ec208f9f7394239f5f55cd9aa39f042d4c058542d00276"
+    "bytes": 2296,
+    "sha256": "bff5bafeb6ffe92da81063b326c901a23a4ad05f6230d57fff68f45c0c4c7dc2"
   },
   "quartus/corelet.qpf": {
     "bytes": 54,
@@ -551,13 +551,17 @@
     "bytes": 3921,
     "sha256": "c2db7a28551c66eb48f1c4179d15d6d7c74edd09d10c1db5b59561db389400f4"
   },
+  "scripts/make_poster.py": {
+    "bytes": 12863,
+    "sha256": "075aecfdede05277062e3ea2c39b7666c887b251a2cb987d225d70cf139495f9"
+  },
   "scripts/make_presentation_notes.py": {
-    "bytes": 6069,
-    "sha256": "aa861715399b922bc7f92448f4197993977ea0091171881031c47971ca0f5f2b"
+    "bytes": 6061,
+    "sha256": "76327a7717c148ff5aa1ad8f68f919e6bea959c5ae731476289766d7b95e3e57"
   },
   "scripts/make_report.py": {
-    "bytes": 26343,
-    "sha256": "f8a09d5f8cf8e6be447183f7519d6e19c3b6df17ec6232b3db0cc047b58fcbf8"
+    "bytes": 19925,
+    "sha256": "ba52054641ea934a8e9f8fbac1a980be93671e8754dacf8d98b2d6111276ccb4"
   },
   "scripts/package_submission.py": {
     "bytes": 1777,
