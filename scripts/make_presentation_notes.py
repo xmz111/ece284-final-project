@@ -5,23 +5,19 @@ from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 model=json.loads((root/'results/model/metrics.json').read_text())
 fpga=json.loads((root/'results/fpga.json').read_text())
-talk=f'''I used one eight-by-eight array for the squeezed VGG layer, larger layers, and four video frames. The two additions are channel tiling and an exact fallback for large video differences.
+talk=f'''My project uses one eight-by-eight systolic array for VGG convolution and video frames. My two extensions are channel tiling and an exact fallback for large frame differences.
 
-On the left, the sixteen-by-sixteen weight plane becomes four tiles. For each output tile, I add the input-tile and kernel contributions in psum SRAM. ReLU has to wait until the sum is complete. Otherwise, a negative contribution would be lost before it could cancel a positive one.
+On the left, larger layers are split into eight-channel tiles. Partial sums are accumulated before ReLU. I verified three trained VGG layers. All integer outputs matched. Larger layers reuse the same array, but need more passes.
 
-I checked three trained VGG layers, including one with two hundred fifty-six input channels and another with five hundred twelve output channels. Every integer output matched. The layer with five hundred twelve outputs needs 576 matrix passes, so reusing the small array costs time.
+For video, I split the reference frame into two unsigned four-bit passes and combine their outputs. Later frames use signed differences from that reference, while keeping the weights in the array. On the supplied inputs, eight passes become five, with exact outputs and 36.49 percent fewer simulated cycles. The counts include memory movement and reconstruction.
 
-For video, on the right, the reference frame takes two unsigned nibble passes. The SFU combines them into Y-zero. Each later frame takes one signed delta pass and adds the stored Y-zero. The weights stay in the PEs across these passes.
+Large differences cannot fit in four bits. My host checks each frame. If every difference fits, I use one delta pass. Otherwise, I process that frame in two unsigned passes.
 
-All supplied deltas fit in four bits. That gives five passes instead of eight, exact outputs, and 36.49 percent fewer simulated cycles. The conventional baseline also reuses weights. Both cycle counts include memory movement and reconstruction.
+This whole-frame fallback is simple, but even one outlier needs an extra pass. On the stress batch, it restores exact outputs and still saves 12.16 percent of cycles. With three fallback frames, cycles equal the conventional method. Host processing time is reported separately.
 
-Larger deltas do not fit in four bits. Clipping gives maximum errors of 291 and 1014 on two stress frames. The host checks the range before choosing a pass. A frame that fits takes one delta pass. Otherwise, I run its two unsigned nibble passes.
+At the bottom, the four-bit VGG model reaches {model['test_accuracy']:.2f} percent accuracy on all ten thousand CIFAR-10 test images in PyTorch. The target layer has eight input and output channels, with its following batch normalization removed. The recovered output matches the next layer's input within one millionth.
 
-I chose whole-frame fallback to keep the schedule simple. Even one outlier makes the whole frame fall back. On the stress batch, seven passes remove both errors and still save 12.16 percent of cycles. I tested zero through three fallback frames. With three, the cycle count equals conventional processing. The host checks take extra time, reported separately.
-
-The four-bit VGG model reaches {model['test_accuracy']:.2f} percent on all ten thousand CIFAR-10 test images in PyTorch. The target convolution has eight input and output channels, with its following batch normalization removed. Its recovered output matches the next layer's input to less than one millionth.
-
-The bottom row gives the FPGA results. Quartus reports {fpga['slow_fmax_mhz']:.2f} megahertz at the slow corner. Estimated power is {fpga['total_thermal_power_mw']:.2f} milliwatts at fifty megahertz and twenty-percent input activity. These figures cover the corelet; external SRAM and host work are outside that estimate.
+Quartus reports {fpga['slow_fmax_mhz']:.2f} megahertz at the slow corner. Estimated power is {fpga['total_thermal_power_mw']:.2f} milliwatts at fifty megahertz and twenty-percent input activity. These FPGA results cover the corelet, excluding external SRAM and host processing.
 '''
 qa='''Possible questions
 

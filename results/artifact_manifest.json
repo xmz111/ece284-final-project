@@ -140,8 +140,8 @@
     "sha256": "e8eafc3f04ea87c0c9e01d0133f6fa77b4714cdca6f64f5e6739880ee2afa7cb"
   },
   "docs/presentation_notes.txt": {
-    "bytes": 5587,
-    "sha256": "2db1c141e890b2eb7772e0f8bc0f0eec6fd3067cdb0aa42e44814f361e2900db"
+    "bytes": 4934,
+    "sha256": "c409c626c0bad8a63c3679a3c2a1863e047272595267b393223b7cc54640693b"
   },
   "docs/progress_report.pdf": {
     "bytes": 75880,
@@ -552,8 +552,8 @@
     "sha256": "075aecfdede05277062e3ea2c39b7666c887b251a2cb987d225d70cf139495f9"
   },
   "scripts/make_presentation_notes.py": {
-    "bytes": 6114,
-    "sha256": "636e2804eb86146c49fdd7c72972a3ec3d14836fb332a53060e1b14d4d05299c"
+    "bytes": 5461,
+    "sha256": "5dc09e3fc06bd55ab518dfc556bcbfd62185707ea460c2566a430575d12c9da9"
   },
   "scripts/make_report.py": {
     "bytes": 20006,
