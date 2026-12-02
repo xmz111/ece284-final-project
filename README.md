@@ -26,8 +26,7 @@ these result files.
 | Part 2, differential video | 20% | Official inputs: 72→45 matrix passes, 166,668→105,852 cycles; full-8-bit error and saturation fraction are zero for every frame. [Simulation](results/simulation.json), [per-frame accuracy](vectors/video/accuracy.json), [host cost](results/host_delta.json). |
 | Part 3, presentation and report | 20% | [Five-page report](docs/final_report.pdf), [poster](docs/poster.pdf), [official progress form](docs/progress_report.pdf), [talk notes](docs/presentation_notes.txt). Recorded presentation is still pending. |
 
-These are the rubric weights and measured results, not awarded scores. The
-optional 5% Alpha bonus is separate. Power is a vectorless corelet estimate;
+The optional 5% Alpha bonus is separate. Power is a vectorless corelet estimate;
 external SRAM and host work are excluded. Presentation and Canvas submission
 remain to be completed.
 
@@ -50,8 +49,9 @@ python3 software/make_vectors.py --model-vectors results/model/layer27.npz
 python3 scripts/run_simulations.py
 ```
 
-The runner compiles with `-g2012 -Wall`, writes one log per case, and exits nonzero
-on a mismatch, FIFO overflow, missing result or timeout. Tests read and write only
+The runner compiles with `-g2012 -Wall` and writes one log per case. Testbenches
+stop on a mismatch, FIFO overflow or timeout; `scripts/check_submission.py` also
+checks the expected result counts. Layer and video tests read and write only
 the ports of `core`; they never preload PE registers or inspect internal memories
 to obtain an answer. Golden convolutions use NumPy integer arithmetic. The MAC
 unit test exhausts all 4-bit operand encodings in both activation modes.
@@ -233,9 +233,9 @@ signed pass suffices. Otherwise that frame uses two unsigned nibble passes and
 the SFU reconstructs it directly. The same array and SFU execute both branches;
 no PE changes or extra weight loads are introduced.
 
-I kept this choice at frame level so both branches can use the existing pass
-sequence. The cost is coarse granularity: one out-of-range element sends the
-whole frame through two nibble passes. Smaller regions could save passes but
+The decision is made once per frame to reuse the existing pass sequence.
+One out-of-range element sends the whole frame through two nibble passes.
+Smaller regions could save passes but
 would need a different schedule and more metadata.
 
 ```bash
@@ -284,8 +284,12 @@ corelet estimate. Original reports accompany the extracted metrics.
 
 - ECE284 FA26 project description and supplied `core_tb.v` template.
 - Course repository: https://github.com/VVIPLab/ece284fa26
-- `software/quant_layer.py`: unchanged course quantization implementation used
-  in HW6. Hardware module boundaries and the L0/OFIFO scheduling follow HW6–HW7;
+- `software/quant_layer.py`: course quantization implementation used in HW6,
+  with comment corrections only. The original is retained byte for byte in
+  `reference/quant_layer_course.py`. The active backward formula masks clipped
+  weight gradients and gives unclipped weights zero contribution to the
+  clipping-scale gradient; two old comments described different behavior.
+  Hardware module boundaries and the L0/OFIFO scheduling follow HW6–HW7;
   the project implementations add explicit valid signals, signed activation
   support, SRAM control, SFU operations and channel tiling.
 - Official video batch: Canvas file 19641528, November 23 update. Its original

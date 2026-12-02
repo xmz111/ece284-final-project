@@ -1,4 +1,4 @@
-"""Check that the submitted measurements and artifacts form one consistent run."""
+"""Check result files, source hashes and submission document page counts."""
 import hashlib,json
 from pathlib import Path
 import fitz

@@ -1,3 +1,4 @@
+# HW6 course quantizers. Only comments differ from reference/quant_layer_course.py.
 import torch.nn as nn
 import torch
 import torch.nn.functional as F
@@ -29,14 +30,13 @@ def weight_quantization(b):
 
         @staticmethod
         def backward(ctx, grad_output):
-            grad_input = grad_output.clone()             # grad for weights will not be clipped
+            grad_input = grad_output.clone()             # upstream gradient, before the mask below
             input, input_q = ctx.saved_tensors
-            i = (input.abs()>1.).float()     # >1 means clipped. # output matrix is a form of [True, False, True, ...]
+            i = (input.abs()>1.).float()     # 1 for clipped weights, 0 otherwise
             sign = input.sign()              # output matrix is a form of [+1, -1, -1, +1, ...]
             #grad_alpha = (grad_output*(sign*i + (input_q-input)*(1-i))).sum()
             grad_alpha = (grad_output*(sign*i + (0.0)*(1-i))).sum()
-            # above line, if i = True,  and sign = +1, "grad_alpha = grad_output * 1"
-            #             if i = False, "grad_alpha = grad_output * (input_q-input)"
+            # Only clipped weights contribute to grad_alpha in the active formula.
             grad_input = grad_input*(1-i)
             return grad_input, grad_alpha
 
@@ -111,4 +111,3 @@ class QuantConv2d(nn.Conv2d):
         wgt_alpha = round(self.weight_quant.wgt_alpha.data.item(), 3)
         act_alpha = round(self.act_alpha.data.item(), 3)
         print('clipping threshold weight alpha: {:2f}, activation alpha: {:2f}'.format(wgt_alpha, act_alpha))
-

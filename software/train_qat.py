@@ -1,8 +1,8 @@
 """Fine-tune a narrow VGG suffix on cached, frozen-prefix features.
 
-Validation is a fixed 5,000-image training-set holdout. Test data never selects
-an epoch. Cached inputs come from the frozen student prefix; teacher logits
-come from the HW6 baseline.
+Epoch selection uses 5,000 images withheld from these fine-tuning updates.
+The HW6 initialization already saw those images. Test data does not select
+the epoch. Cache the student prefix features and the HW6 teacher logits.
 """
 import argparse,json,random,time
 from pathlib import Path

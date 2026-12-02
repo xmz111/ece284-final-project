@@ -55,9 +55,9 @@ p('VGG16 on an 8 × 8 Systolic Array<br/>with Differential Video Processing','Ti
 p('Zanyi Wang · A69041934 · ECE284 FA26 · Independent project','Caption')
 if draft:p('DRAFT — intermediate checkpoint; training is still running.','Caption')
 h('1. Design and measured results')
-p('I implemented a weight-stationary core that runs the squeezed VGG16 layer, '
-  'reuses weights across video frames, and handles larger layers through channel '
-  'tiling. I kept one 8 × 8 array for these cases. The mapped module is corelet; '
+p('The weight-stationary core runs the squeezed VGG16 layer, reuses weights '
+  'across video frames, and handles larger layers through channel tiling. '
+  'All cases use the same 8 × 8 array. The mapped module is corelet; '
   'core adds the behavioral scratchpad memories, and the testbench controls execution.')
 table([['Measurement','Result','Scope'],
  ['4-bit VGG16 test accuracy',f"{m['test_accuracy']:.2f}% ({m['test_correct']}/10,000)",'Full modified network; CIFAR-10 test set'],
@@ -96,7 +96,7 @@ p('I freeze features[:24] and cache its outputs as float16 to make CPU fine-tuni
   'practical. The suffix uses AdamW and a loss consisting of cross-entropy plus '
   '0.7 times the teacher/student KL divergence at temperature 3 (including the '
   'temperature-squared factor). Weight and activation clipping parameters remain '
-  'trainable. The first-epoch learning rate is 0.001 with a cosine schedule. '
+  'trainable in the suffix; the prefix remains frozen. The first-epoch learning rate is 0.001 with a cosine schedule. '
   'Normalized RGB at the first convolution uses signed levels −7…7 with '
   'clipping at both ends; later activations use levels 0…15. The classifier '
   'and BN parameters retain the course model’s floating-point representation.')
@@ -168,8 +168,8 @@ for r in sim:
         rows.append([r['case'],f"{r['comparisons']:,}",r['passes'],f"{r['cycles']:,}",r['errors']])
 table(rows,[158,105,78,100,67])
 p('The extra mapped VGG layers exercise input-channel accumulation and '
-  'output-channel tiling separately. Synthetic 16→16 and 1 × 1 cases exercise '
-  'both directions and a different kernel shape. Eight additional target-layer '
+  'output-channel tiling separately. A synthetic 16→16 case tiles in both '
+  'directions; an 8→16 pointwise case checks a 1 × 1 kernel. Eight additional target-layer '
   'images also pass. Goldens use independent integer convolution. These are '
   'convolution-layer checks; the complete VGG network runs in PyTorch.')
 primitive=next(r for r in sim if r['case']=='primitives')
@@ -202,7 +202,7 @@ p(f"In the stress batch, clipped reconstruction has maximum errors {stress[2]['m
   f"are simulated on each batch; {sum(r['output_values'] for r in adaptive):,} output comparisons "
   'pass against their respective goldens. With three '
   'fallbacks, cycles equal the conventional method. The official batch keeps '
-  'its five-pass result. The extra passes recover accuracy on the stress inputs.')
+  'its five-pass result.')
 p('The host performs 6,144 subtractions and 12,288 range comparisons per batch. '
   f"Cached-array schedule generation takes {min(c['host_schedule_median_us'] for c in policy):.2f}–"
   f"{max(c['host_schedule_median_us'] for c in policy):.2f} µs across these cases, including "
@@ -248,7 +248,8 @@ p('The repository records the input ZIP and checkpoint hashes, fixed random '
 h('References')
 p('[1] ECE284 FA26 project description, core_tb.v template and HW6–HW7 materials. '
   'Course repository: github.com/VVIPLab/ece284fa26. The quantization functions '
-  'are retained from the course implementation.<br/>'
+  'are retained from the course implementation, with corrections to two gradient comments. '
+  'The unedited source is in reference/quant_layer_course.py.<br/>'
   '[2] Official differential_input_batch, Canvas file 19641528, November 23 update. '
   'The included README defines tensor shape, ordering and precision.<br/>'
   '[3] Intel/Altera, Quartus Prime Standard Edition Settings File Reference Manual, '

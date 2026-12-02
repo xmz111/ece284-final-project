@@ -69,7 +69,7 @@ def squeeze(teacher):
             src=src[selections[24]]
         if src.shape==value.shape: target[key]=src.clone()
     student.load_state_dict(target)
-    # The removed BN's channel gains would otherwise disappear completely.
-    # QAT relearns the target weight/activation scales and downstream BN.
+    # The target BN is removed without folding it into the convolution.
+    # Freeze the cached prefix; fine-tune the layers from features[24] onward.
     for p in student.features[:24].parameters(): p.requires_grad_(False)
     return student

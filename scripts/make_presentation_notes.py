@@ -5,23 +5,23 @@ from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 model=json.loads((root/'results/model/metrics.json').read_text())
 fpga=json.loads((root/'results/fpga.json').read_text())
-talk=f'''I kept the array at eight by eight and added two extensions: channel tiling for larger layers, and a fallback for video frames whose differences are too large for four bits.
+talk=f'''I used one eight-by-eight array for the squeezed VGG layer, larger layers, and four video frames. The two additions are channel tiling and an exact fallback for large video differences.
 
 On the left, the sixteen-by-sixteen weight plane becomes four tiles. For each output tile, I add the input-tile and kernel contributions in psum SRAM. ReLU has to wait until the sum is complete. Otherwise, a negative contribution would be lost before it could cancel a positive one.
 
-I checked three trained VGG layers, including one with two hundred fifty-six input channels and another with five hundred twelve output channels. Every integer output matched. The table shows the cost of keeping the array small: more passes and more SRAM traffic.
+I checked three trained VGG layers, including one with two hundred fifty-six input channels and another with five hundred twelve output channels. Every integer output matched. The layer with five hundred twelve outputs needs 576 matrix passes, so reusing the small array costs time.
 
 For video, on the right, the reference frame takes two unsigned nibble passes. The SFU combines them into Y-zero. Each later frame takes one signed delta pass and adds the stored Y-zero. The weights stay in the PEs across these passes.
 
 All supplied deltas fit in four bits. That gives five passes instead of eight, exact outputs, and 36.49 percent fewer simulated cycles. The conventional baseline also reuses weights. Both cycle counts include memory movement and reconstruction.
 
-The stress inputs show where this breaks down. Clipping gives maximum errors of 291 and 1014 on two frames. For the second extension, I check the range on the host. A frame that fits takes one delta pass. Otherwise, I run its two unsigned nibble passes.
+Larger deltas do not fit in four bits. Clipping gives maximum errors of 291 and 1014 on two stress frames. The host checks the range before choosing a pass. A frame that fits takes one delta pass. Otherwise, I run its two unsigned nibble passes.
 
 I chose whole-frame fallback to keep the schedule simple. Even one outlier makes the whole frame fall back. On the stress batch, seven passes remove both errors and still save 12.16 percent of cycles. I tested zero through three fallback frames. With three, the cycle count equals conventional processing. The host checks take extra time, reported separately.
 
 The four-bit VGG model reaches {model['test_accuracy']:.2f} percent on all ten thousand CIFAR-10 test images in PyTorch. The target convolution has eight input and output channels, with its following batch normalization removed. Its recovered output matches the next layer's input to less than one millionth.
 
-Finally, Quartus reports {fpga['slow_fmax_mhz']:.2f} megahertz at the slow corner. Estimated power is {fpga['total_thermal_power_mw']:.2f} milliwatts at fifty megahertz and twenty-percent input activity. These figures cover the corelet; external SRAM and host work are outside that estimate.
+The bottom row gives the FPGA results. Quartus reports {fpga['slow_fmax_mhz']:.2f} megahertz at the slow corner. Estimated power is {fpga['total_thermal_power_mw']:.2f} milliwatts at fifty megahertz and twenty-percent input activity. These figures cover the corelet; external SRAM and host work are outside that estimate.
 '''
 qa='''Possible questions
 
