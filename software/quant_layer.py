@@ -13,28 +13,26 @@ def weight_quantization(b):
     def uniform_quant(x, b):
         xdiv = x.mul((2 ** b - 1))
         xhard = xdiv.round().div(2 ** b - 1)  
-        #print('uniform quant bit: ', b)
         return xhard
 
     class _pq(torch.autograd.Function):
         @staticmethod
         def forward(ctx, input, alpha):
-            input.div_(alpha)                          # weights are first divided by alpha
-            input_c = input.clamp(min=-1, max=1)       # then clipped to [-1,1]
+            input.div_(alpha)
+            input_c = input.clamp(min=-1, max=1)
             sign = input_c.sign()
             input_abs = input_c.abs()
             input_q = uniform_quant(input_abs, b).mul(sign)
             ctx.save_for_backward(input, input_q)
-            input_q = input_q.mul(alpha)               # rescale to the original range
+            input_q = input_q.mul(alpha)
             return input_q
 
         @staticmethod
         def backward(ctx, grad_output):
-            grad_input = grad_output.clone()             # upstream gradient, before the mask below
+            grad_input = grad_output.clone()
             input, input_q = ctx.saved_tensors
             i = (input.abs()>1.).float()     # 1 for clipped weights, 0 otherwise
-            sign = input.sign()              # output matrix is a form of [+1, -1, -1, +1, ...]
-            #grad_alpha = (grad_output*(sign*i + (input_q-input)*(1-i))).sum()
+            sign = input.sign()
             grad_alpha = (grad_output*(sign*i + (0.0)*(1-i))).sum()
             # Only clipped weights contribute to grad_alpha in the active formula.
             grad_input = grad_input*(1-i)
@@ -53,7 +51,7 @@ class weight_quantize_fn(nn.Module):
     def forward(self, weight):
         mean = weight.data.mean()
         std = weight.data.std()
-        weight = weight.add(-mean).div(std)      # weights normalization
+        weight = weight.add(-mean).div(std)
         weight_q = self.weight_q(weight, self.wgt_alpha)
         
         return weight_q
@@ -70,7 +68,7 @@ def act_quantization(b):
         @staticmethod
         def forward(ctx, input, alpha):
             input=input.div(alpha)
-            input_c = input.clamp(max=1)  # Mingu edited for Alexnet
+            input_c = input.clamp(max=1)  # Upper-only clipping from the course quantizer.
             input_q = uniform_quant(input_c, b)
             ctx.save_for_backward(input, input_q)
             input_q = input_q.mul(alpha)
@@ -81,7 +79,6 @@ def act_quantization(b):
             grad_input = grad_output.clone()
             input, input_q = ctx.saved_tensors
             i = (input > 1.).float()
-            #grad_alpha = (grad_output * (i + (input_q - input) * (1 - i))).sum()
             grad_alpha = (grad_output * (i + (0.0)*(1-i))).sum()
             grad_input = grad_input*(1-i)
             return grad_input, grad_alpha
@@ -102,8 +99,7 @@ class QuantConv2d(nn.Conv2d):
         
     def forward(self, x):
         weight_q = self.weight_quant(self.weight)       
-        #self.register_parameter('weight_q', Parameter(weight_q))  # Mingu added
-        self.weight_q = torch.nn.Parameter(weight_q)  # Store weight_q during the training
+        self.weight_q = torch.nn.Parameter(weight_q)
         x = self.act_alq(x, self.act_alpha)
         return F.conv2d(x, weight_q, self.bias, self.stride, self.padding, self.dilation, self.groups)
     
