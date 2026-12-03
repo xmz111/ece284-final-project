@@ -24,11 +24,10 @@ these result files.
 | Part 1, FPGA mapping | 5% | Slow-corner 59.15 MHz; estimated 357.20 mW at 50 MHz and 20% input activity. [Metrics and conditions](results/fpga.json), [original Quartus reports](results/fpga_reports). |
 | Part 1, Alpha | 20% | Channel tiling verified on three trained VGG layers; exact video fallback tested with zero through three fallback frames. [Layer results](results/simulation.json), [fallback results](results/adaptive_simulation.json), [policy and costs](results/adaptive_policy.json). |
 | Part 2, differential video | 20% | Official inputs: 72→45 matrix passes, 166,668→105,852 cycles; full-8-bit error and saturation fraction are zero for every frame. [Simulation](results/simulation.json), [per-frame accuracy](vectors/video/accuracy.json), [host cost](results/host_delta.json). |
-| Part 3, presentation and report | 20% | [Five-page report](docs/final_report.pdf), [poster](docs/poster.pdf), [official progress form](docs/progress_report.pdf), [talk notes](docs/presentation_notes.txt). The recorded presentation is ready for submission. |
+| Part 3, presentation and report | 20% | [Five-page report](docs/final_report.pdf), [poster](docs/poster.pdf), [official progress form](docs/progress_report.pdf), [talk notes](docs/presentation_notes.txt). The recorded presentation and poster were submitted by email. |
 
 The optional 5% Alpha bonus is separate. Power is a vectorless corelet estimate;
-external SRAM and host work are excluded. Presentation and Canvas submission
-remain to be completed.
+external SRAM and host work are excluded. Canvas submission remains to be completed.
 
 ## Layout
 
@@ -284,11 +283,9 @@ corelet estimate. Original reports accompany the extracted metrics.
 
 - ECE284 FA26 project description and supplied `core_tb.v` template.
 - Course repository: https://github.com/VVIPLab/ece284fa26
-- `software/quant_layer.py`: course quantization implementation used in HW6,
-  with comment corrections only. The original is retained byte for byte in
-  `reference/quant_layer_course.py`. The active backward formula masks clipped
-  weight gradients and gives unclipped weights zero contribution to the
-  clipping-scale gradient; two old comments described different behavior.
+- `software/quant_layer.py`: course quantization implementation used in HW6;
+  only comments have been edited. The original is retained byte for byte in
+  `reference/quant_layer_course.py`.
   Hardware module boundaries and the L0/OFIFO scheduling follow HW6–HW7;
   the project implementations add explicit valid signals, signed activation
   support, SRAM control, SFU operations and channel tiling.
@@ -304,7 +301,7 @@ invitations were also sent to `supermingu`, `Echo-Jiahui-Cheng` and
 Install `requirements-docs.txt` in a separate Python environment if needed.
 Run `python3 scripts/make_figures.py`, `python3 scripts/make_report.py` and
 `python3 scripts/make_presentation_notes.py` after producing the JSON results.
-For poster-only changes, run `python3 scripts/make_poster.py`.
+To rebuild the poster, run `python3 scripts/make_poster.py`.
 The report uses Liberation fonts; the poster uses FreeSerif and FreeSans from
 the system font directory. Its diagrams and tables are drawn directly in the PDF.
 The filled official Progress Report is exported from the native Google Docs

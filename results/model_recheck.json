@@ -1,6 +1,6 @@
 {
-  "source_commit": "a9cd3bea2928f633d4865900aec62702eee234eb",
-  "checked_at_utc": "2026-12-02T04:07:33.641120+00:00",
+  "source_commit": "f66d5786af8abff6636add00480dc7de52218b24",
+  "checked_at_utc": "2026-12-03T01:25:26.054010+00:00",
   "host": "ieng6-ece-01.ucsd.edu",
   "command": "python software/export_model.py --checkpoint checkpoints/vgg16_8x8_4bit.pth --data /path/to/cifar10 --threads 4 --out build/model_recheck",
   "python": "3.9.16",
@@ -10,14 +10,14 @@
   "source_sha256": {
     "software/export_model.py": "319073050f06f9601e9c5524b7cf0b106de0e355e5b232df8c4471bac85c1748",
     "software/model.py": "8b9e59b7dba0908a8b02fb66fa065500f4fb8da40526fb9372ed035ea59fc4ec",
-    "software/quant_layer.py": "567aaf5f37d1079578fd15db781e562690a6b34ef1dd7fc1289620151ce1fc6e",
+    "software/quant_layer.py": "77603ca6a3aef13705730ccdabda91dc2816fec3928464f35d3529d37b55c548",
     "checkpoints/vgg16_8x8_4bit.pth": "a42781f29c8db92715550c89fb216e455d2eb03abf760127f1c6b5a8dd196159"
   },
   "test_correct": 9003,
   "test_count": 10000,
   "test_accuracy": 90.03,
   "recovery_max_abs_error": 4.76837158203125e-07,
-  "evaluation_seconds": 53.06648564338684,
+  "evaluation_seconds": 128.50071096420288,
   "matched_metric_fields": [
     "activation_bits",
     "checkpoint_sha256",
