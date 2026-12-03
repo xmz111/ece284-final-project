@@ -66,7 +66,7 @@ assert (root/'docs/progress_report.pdf').is_file()
 assert (root/'docs/presentation_notes.txt').is_file()
 
 github=read('results/github_submission.json')
-pending=['Record and email the 3.5-minute video link and poster PDF by December 3, 12:20 PM (UCSD class time)','Canvas submission']
+pending=['Email the recorded presentation link and poster PDF by December 3, 12:20 PM (UCSD class time)','Canvas submission']
 if github['private']:
     pending.insert(0,'Course staff must accept GitHub invitations')
 

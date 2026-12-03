@@ -24,7 +24,7 @@ these result files.
 | Part 1, FPGA mapping | 5% | Slow-corner 59.15 MHz; estimated 357.20 mW at 50 MHz and 20% input activity. [Metrics and conditions](results/fpga.json), [original Quartus reports](results/fpga_reports). |
 | Part 1, Alpha | 20% | Channel tiling verified on three trained VGG layers; exact video fallback tested with zero through three fallback frames. [Layer results](results/simulation.json), [fallback results](results/adaptive_simulation.json), [policy and costs](results/adaptive_policy.json). |
 | Part 2, differential video | 20% | Official inputs: 72→45 matrix passes, 166,668→105,852 cycles; full-8-bit error and saturation fraction are zero for every frame. [Simulation](results/simulation.json), [per-frame accuracy](vectors/video/accuracy.json), [host cost](results/host_delta.json). |
-| Part 3, presentation and report | 20% | [Five-page report](docs/final_report.pdf), [poster](docs/poster.pdf), [official progress form](docs/progress_report.pdf), [talk notes](docs/presentation_notes.txt). Recorded presentation is still pending. |
+| Part 3, presentation and report | 20% | [Five-page report](docs/final_report.pdf), [poster](docs/poster.pdf), [official progress form](docs/progress_report.pdf), [talk notes](docs/presentation_notes.txt). The recorded presentation is ready for submission. |
 
 The optional 5% Alpha bonus is separate. Power is a vectorless corelet estimate;
 external SRAM and host work are excluded. Presentation and Canvas submission
@@ -308,4 +308,5 @@ For poster-only changes, run `python3 scripts/make_poster.py`.
 The report uses Liberation fonts; the poster uses FreeSerif and FreeSans from
 the system font directory. Its diagrams and tables are drawn directly in the PDF.
 The filled official Progress Report is exported from the native Google Docs
-copy linked in `docs/progress_report_link.txt`.
+copy linked in `docs/progress_report_link.txt`. The editable source is private;
+use `docs/progress_report.pdf` for submission and review.
